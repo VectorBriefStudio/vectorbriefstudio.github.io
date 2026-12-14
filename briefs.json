@@ -435,6 +435,109 @@
           "url": "https://platform.claude.com/docs/en/about-claude/pricing"
         }
       ]
+    },
+    {
+      "id": "rewind-bash",
+      "n": "11",
+      "short": "/rewind",
+      "title": "/rewind skips files only Bash touched",
+      "takeaway": "/rewind restores edits made with Claude’s file tools. A file that only Bash changed stays as it is. Commit before a risky turn.",
+      "verified": "2026-11-25",
+      "video": "https://www.youtube.com/shorts/rWiYjyJBPVc",
+      "cover": "covers/11.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "11-rewind/undo-point.sh",
+          "where": "terminal",
+          "intro": "Make a real undo point before you let Claude run shell commands:"
+        }
+      ],
+      "notes": [
+        "Once Claude has edited a file with its file editing tools, `/rewind` also undoes later Bash changes to that file. Only files that Bash alone changed are untracked.",
+        "Since Claude Code v2.1.309, `sed -i` runs as a plain Bash command, so it is no longer restored by `/rewind`.",
+        "Subagent edits to files Claude hadn’t edited stay, except for a skill with `context: fork` running in the foreground.",
+        "Restore skips symlinked and hard-linked paths, such as files pnpm hard-links into place, and warns `Restored the code, but skipped N files`.",
+        "Checkpoint snapshots are deleted about 30 days after the session last saved one. Set `cleanupPeriodDays` to keep them longer.",
+        "Edits made outside Claude Code, or in other sessions, are normally not captured unless they touch files this session already edited."
+      ],
+      "docs": [
+        {
+          "label": "Checkpointing",
+          "url": "https://code.claude.com/docs/en/checkpointing"
+        },
+        {
+          "label": "Changelog",
+          "url": "https://code.claude.com/docs/en/changelog"
+        }
+      ]
+    },
+    {
+      "id": "agents-md",
+      "n": "12",
+      "short": "AGENTS.md",
+      "title": "Claude Code reads AGENTS.md. 4 things trip it up",
+      "takeaway": "Claude Code reads AGENTS.md only when no CLAUDE.md or CLAUDE.local.md exists here or above. Import it with @AGENTS.md instead of describing it.",
+      "verified": "2026-11-25",
+      "video": "https://www.youtube.com/shorts/eCi_O_MLv5w",
+      "cover": "covers/12.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "12-agents-md/CLAUDE.md",
+          "where": "CLAUDE.md (next to AGENTS.md)",
+          "intro": "One AGENTS.md for every agent, plus Claude-only rules:"
+        },
+        {
+          "file": "12-agents-md/settings.json",
+          "where": "~/.claude/settings.json",
+          "intro": "Or have Claude read both files without an import (same as Project instructions in `/config`). Needs v2.1.285 or later; on v2.1.277 to v2.1.284 the key is `agents-md@builtin`:"
+        }
+      ],
+      "notes": [
+        "Reading AGENTS.md directly needs Claude Code v2.1.277 or later (v2.1.281 on Bedrock, Vertex, Foundry or with telemetry off). The first session after upgrading may still skip it.",
+        "Your `~/.claude/CLAUDE.md`, a managed CLAUDE.md and `.claude/rules/` files don’t switch AGENTS.md off.",
+        "The `pluginConfigs` entry only works in user, `--settings` or managed settings. Project and local settings files ignore it.",
+        "A symlinked CLAUDE.md → AGENTS.md is fine, and so is an existing `@AGENTS.md` import. Neither loads it twice.",
+        "Not read: `AGENTS.local.md`, `AGENTS.override.md`, or anything under `.agents/`."
+      ],
+      "docs": [
+        {
+          "label": "Memory: AGENTS.md",
+          "url": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    },
+    {
+      "id": "deny-beats-allow",
+      "n": "13",
+      "short": "Deny vs allow",
+      "title": "A broad deny beats your narrow allow",
+      "takeaway": "Rules run deny, then ask, then allow, and the first match wins. An allow can’t carve an exception out of a deny, so keep denies narrow.",
+      "verified": "2026-11-25",
+      "video": "https://www.youtube.com/shorts/kYvhBo8Rjc4",
+      "cover": "covers/13.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "13-deny-beats-allow/settings.json",
+          "where": ".claude/settings.json",
+          "intro": "Narrow denies, then the allow you need:"
+        }
+      ],
+      "notes": [
+        "A matching ask rule prompts even when a more specific allow rule also matches. Don’t pair a broad `ask` with a narrow `allow`.",
+        "Compound commands are split on `&&`, `||`, `;`, `|`, `|&`, `&` and newlines. Every subcommand must be allowed, by a rule or as a read-only command.",
+        "Deny and ask rules apply when any subcommand matches, including inside a subshell, a command substitution or a `for` loop, even in auto mode.",
+        "Bash rules match the command text Claude writes. They cover the usual invocation and aren’t a security boundary around the program.",
+        "Run `/permissions` to see every rule and the file it came from."
+      ],
+      "docs": [
+        {
+          "label": "Permissions",
+          "url": "https://code.claude.com/docs/en/permissions"
+        }
+      ]
     }
   ]
 }

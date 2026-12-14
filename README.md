@@ -16,6 +16,9 @@ Copy-paste configs from Vector Brief videos: visual briefs on AI and the systems
 | 08 | `/loop` is for this session, not next week | [08-loop-expires](08-loop-expires) | [Scheduled tasks](https://code.claude.com/docs/en/scheduled-tasks), [Desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks) |
 | 09 | Keep CLAUDE.md under 200 lines | [09-claude-md-size](09-claude-md-size) | [Memory](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills) |
 | 10 | Turn `/fast` on at the start, not mid-way | [10-fast-mode](10-fast-mode) | [Fast mode](https://code.claude.com/docs/en/fast-mode), [Prompt caching](https://code.claude.com/docs/en/prompt-caching), [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
+| 11 | /rewind skips files only Bash touched | [11-rewind](11-rewind) | [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Changelog](https://code.claude.com/docs/en/changelog) |
+| 12 | Claude Code reads AGENTS.md. 4 things trip it up | [12-agents-md](12-agents-md) | [Memory: AGENTS.md](https://code.claude.com/docs/en/memory) |
+| 13 | A broad deny beats your narrow allow | [13-deny-beats-allow](13-deny-beats-allow) | [Permissions](https://code.claude.com/docs/en/permissions) |
 
 Watch: [YouTube](https://www.youtube.com/@VectorBriefStudio) · [Instagram](https://www.instagram.com/vectorbriefstudios/) · [Facebook](https://www.facebook.com/profile.php?id=61596500894799) · Business: vectorlogic.yt@gmail.com
 

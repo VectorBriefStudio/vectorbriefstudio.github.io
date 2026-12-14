@@ -120,12 +120,15 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 10</span>
+        <span class="count" aria-live="polite">1 / 13</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-fast-mode" aria-controls="fast-mode" aria-selected="true" style="--accent:#5856D6"><span class="n">10</span>/fast cost</button>
+      <button type="button" role="tab" id="tab-deny-beats-allow" aria-controls="deny-beats-allow" aria-selected="true" style="--accent:#2272B4"><span class="n">13</span>Deny vs allow</button>
+      <button type="button" role="tab" id="tab-agents-md" aria-controls="agents-md" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">12</span>AGENTS.md</button>
+      <button type="button" role="tab" id="tab-rewind-bash" aria-controls="rewind-bash" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">11</span>/rewind</button>
+      <button type="button" role="tab" id="tab-fast-mode" aria-controls="fast-mode" aria-selected="false" tabindex="-1" style="--accent:#5856D6"><span class="n">10</span>/fast cost</button>
       <button type="button" role="tab" id="tab-claude-md-size" aria-controls="claude-md-size" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">09</span>CLAUDE.md size</button>
       <button type="button" role="tab" id="tab-loop-expires" aria-controls="loop-expires" aria-selected="false" tabindex="-1" style="--accent:#1B3139"><span class="n">08</span>/loop</button>
       <button type="button" role="tab" id="tab-subagents-cost" aria-controls="subagents-cost" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">07</span>Subagents</button>
@@ -137,8 +140,48 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="deny-beats-allow" role="tabpanel" aria-labelledby="tab-deny-beats-allow" aria-roledescription="slide" style="--accent:#2272B4">
+        <a class="poster" href="https://www.youtube.com/shorts/kYvhBo8Rjc4" aria-label="Watch brief 13 on YouTube"><img src="covers/13.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 13</p><h3>A broad deny beats your narrow allow</h3></div>
+        <p class="take">Rules run deny, then ask, then allow, and the first match wins. An allow can’t carve an exception out of a deny, so keep denies narrow.</p>
+        <div class="body"><p class="lead-in">Narrow denies, then the allow you need:</p><div class="snip"><div class="snip-head"><span class="path">.claude/settings.json</span><button class="copy" type="button" data-target="s-deny-beats-allow-0">Copy</button></div><pre id="s-deny-beats-allow-0"><code>{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [&quot;Bash(aws s3 rm *)&quot;, &quot;Bash(aws iam *)&quot;],
+    &quot;allow&quot;: [&quot;Bash(aws s3 ls *)&quot;]
+  }
+}</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>A matching ask rule prompts even when a more specific allow rule also matches. Don’t pair a broad <code>ask</code> with a narrow <code>allow</code>.</li><li>Compound commands are split on <code>&amp;&amp;</code>, <code>||</code>, <code>;</code>, <code>|</code>, <code>|&amp;</code>, <code>&amp;</code> and newlines. Every subcommand must be allowed, by a rule or as a read-only command.</li><li>Deny and ask rules apply when any subcommand matches, including inside a subshell, a command substitution or a <code>for</code> loop, even in auto mode.</li><li>Bash rules match the command text Claude writes. They cover the usual invocation and aren’t a security boundary around the program.</li><li>Run <code>/permissions</code> to see every rule and the file it came from.</li></ul></details><p class="docs">Checked against the official docs on 2026-11-25: <a href="https://code.claude.com/docs/en/permissions">Permissions</a></p></div>
+      </article>
+      <article class="slide" id="agents-md" role="tabpanel" aria-labelledby="tab-agents-md" aria-roledescription="slide" style="--accent:#2272B4">
+        <a class="poster" href="https://www.youtube.com/shorts/eCi_O_MLv5w" aria-label="Watch brief 12 on YouTube"><img src="covers/12.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 12</p><h3>Claude Code reads AGENTS.md. 4 things trip it up</h3></div>
+        <p class="take">Claude Code reads AGENTS.md only when no CLAUDE.md or CLAUDE.local.md exists here or above. Import it with @AGENTS.md instead of describing it.</p>
+        <div class="body"><p class="lead-in">One AGENTS.md for every agent, plus Claude-only rules:</p><div class="snip"><div class="snip-head"><span class="path">CLAUDE.md (next to AGENTS.md)</span><button class="copy" type="button" data-target="s-agents-md-0">Copy</button></div><pre id="s-agents-md-0"><code>@AGENTS.md
+
+## Claude Code
+
+Use plan mode for changes under src/billing/.</code></pre></div><p class="lead-in">Or have Claude read both files without an import (same as Project instructions in <code>/config</code>). Needs v2.1.285 or later; on v2.1.277 to v2.1.284 the key is <code>agents-md@builtin</code>:</p><div class="snip"><div class="snip-head"><span class="path">~/.claude/settings.json</span><button class="copy" type="button" data-target="s-agents-md-1">Copy</button></div><pre id="s-agents-md-1"><code>{
+  &quot;pluginConfigs&quot;: {
+    &quot;cc-plugin-agents-md@builtin&quot;: {
+      &quot;options&quot;: { &quot;instructionFiles&quot;: &quot;claude-md-and-agents-md&quot; }
+    }
+  }
+}</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>Reading AGENTS.md directly needs Claude Code v2.1.277 or later (v2.1.281 on Bedrock, Vertex, Foundry or with telemetry off). The first session after upgrading may still skip it.</li><li>Your <code>~/.claude/CLAUDE.md</code>, a managed CLAUDE.md and <code>.claude/rules/</code> files don’t switch AGENTS.md off.</li><li>The <code>pluginConfigs</code> entry only works in user, <code>--settings</code> or managed settings. Project and local settings files ignore it.</li><li>A symlinked CLAUDE.md → AGENTS.md is fine, and so is an existing <code>@AGENTS.md</code> import. Neither loads it twice.</li><li>Not read: <code>AGENTS.local.md</code>, <code>AGENTS.override.md</code>, or anything under <code>.agents/</code>.</li></ul></details><p class="docs">Checked against the official docs on 2026-11-25: <a href="https://code.claude.com/docs/en/memory">Memory: AGENTS.md</a></p></div>
+      </article>
+      <article class="slide" id="rewind-bash" role="tabpanel" aria-labelledby="tab-rewind-bash" aria-roledescription="slide" style="--accent:#2272B4">
+        <a class="poster" href="https://www.youtube.com/shorts/rWiYjyJBPVc" aria-label="Watch brief 11 on YouTube"><img src="covers/11.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 11</p><h3>/rewind skips files only Bash touched</h3></div>
+        <p class="take">/rewind restores edits made with Claude’s file tools. A file that only Bash changed stays as it is. Commit before a risky turn.</p>
+        <div class="body"><p class="lead-in">Make a real undo point before you let Claude run shell commands:</p><div class="snip"><div class="snip-head"><span class="path">terminal</span><button class="copy" type="button" data-target="s-rewind-bash-0">Copy</button></div><pre id="s-rewind-bash-0"><code># undo point before a risky turn
+git add -A &amp;&amp; git commit -m &quot;wip: before refactor&quot;
+
+# see everything that changed since, Bash edits included
+git status &amp;&amp; git diff
+
+# roll one file back
+git restore config.ts</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>Once Claude has edited a file with its file editing tools, <code>/rewind</code> also undoes later Bash changes to that file. Only files that Bash alone changed are untracked.</li><li>Since Claude Code v2.1.309, <code>sed -i</code> runs as a plain Bash command, so it is no longer restored by <code>/rewind</code>.</li><li>Subagent edits to files Claude hadn’t edited stay, except for a skill with <code>context: fork</code> running in the foreground.</li><li>Restore skips symlinked and hard-linked paths, such as files pnpm hard-links into place, and warns <code>Restored the code, but skipped N files</code>.</li><li>Checkpoint snapshots are deleted about 30 days after the session last saved one. Set <code>cleanupPeriodDays</code> to keep them longer.</li><li>Edits made outside Claude Code, or in other sessions, are normally not captured unless they touch files this session already edited.</li></ul></details><p class="docs">Checked against the official docs on 2026-11-25: <a href="https://code.claude.com/docs/en/checkpointing">Checkpointing</a> · <a href="https://code.claude.com/docs/en/changelog">Changelog</a></p></div>
+      </article>
       <article class="slide" id="fast-mode" role="tabpanel" aria-labelledby="tab-fast-mode" aria-roledescription="slide" style="--accent:#5856D6">
-        <a class="poster" href="https://www.youtube.com/shorts/DN1SfI-Wm1A" aria-label="Watch brief 10 on YouTube"><img src="covers/10.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/DN1SfI-Wm1A" aria-label="Watch brief 10 on YouTube"><img src="covers/10.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 10</p><h3>Claude Code’s /fast has a hidden cost</h3></div>
         <p class="take">Fast mode is up to 2.5x faster at 2x the price per token. Turn it on at the start of a session: mid-conversation, the next request rereads everything uncached at the fast rate.</p>
         <div class="body"><p class="lead-in">Turn it on at the start of a session, not mid-way:</p><div class="snip"><div class="snip-head"><span class="path">Claude Code prompt</span><button class="copy" type="button" data-target="s-fast-mode-0">Copy</button></div><pre id="s-fast-mode-0"><code>/fast on     turn it on as the session starts, not mid-way

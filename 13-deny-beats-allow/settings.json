@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "deny": ["Bash(aws s3 rm *)", "Bash(aws iam *)"],
+    "allow": ["Bash(aws s3 ls *)"]
+  }
+}
