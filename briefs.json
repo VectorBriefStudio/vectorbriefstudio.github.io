@@ -43,9 +43,9 @@
       "id": "xml-tags",
       "n": "01",
       "short": "XML tags",
-      "title": "Claude ignoring your rules? Use these 3 XML tags",
+      "title": "Separate your rules from your data with XML tags",
       "takeaway": "Give your rules and your data their own tags, so Claude can parse the prompt unambiguously.",
-      "verified": "2026-11-21",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/1QTXHRLLXlk",
       "cover": "covers/01.jpg",
       "accent": "#2272B4",
@@ -57,13 +57,19 @@
         }
       ],
       "notes": [
-        "Use descriptive tag names, and keep them the same across prompts.",
-        "Nest tags when the content has a natural hierarchy."
+        "Use descriptive tag names, and keep them the same across prompts. The docs don’t prescribe particular names; role, context and constraints are a starting point.",
+        "Nest tags when the content has a natural hierarchy.",
+        "On the API, the role can go in the system prompt instead of a tag.",
+        "Tags make the boundaries clear, but they aren’t a prompt-injection defense. For untrusted text, tell Claude in the system prompt that it’s data, and JSON-encode it."
       ],
       "docs": [
         {
           "label": "Prompting best practices",
           "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+        },
+        {
+          "label": "Mitigate jailbreaks and prompt injections",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"
         }
       ]
     },
@@ -72,8 +78,8 @@
       "n": "02",
       "short": "Cache TTL",
       "title": "Keep Claude Code’s cache warm for an hour",
-      "takeaway": "API-key sessions and all subagents cache for 5 minutes. One setting makes it an hour.",
-      "verified": "2026-11-21",
+      "takeaway": "With an API key, the main conversation caches for 5 minutes, and subagents do by default on any plan. One setting makes it an hour.",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/AWfYSEN0Mts",
       "cover": "covers/02.jpg",
       "accent": "#2272B4",
@@ -91,9 +97,10 @@
       ],
       "notes": [
         "`promptCacheTtl` covers the main conversation. `subagentPromptCacheTtl` covers subagents, compaction and other background requests.",
-        "On a Claude subscription, within your plan’s usage, the main conversation already gets a 1-hour cache. With an API key or a cloud provider it gets 5 minutes.",
+        "On a Claude subscription, within your plan’s usage, the main conversation already gets a 1-hour cache. With an API key, a cloud provider or usage credits past your plan’s limit, it gets 5 minutes.",
         "1-hour cache writes bill at 2x base input, against 1.25x for 5 minutes. It pays off when you often idle past five minutes.",
-        "Same thing as env vars: `CLAUDE_CODE_PROMPT_CACHE_TTL=1h` and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h`."
+        "Same thing as env vars: `CLAUDE_CODE_PROMPT_CACHE_TTL=1h` and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h`.",
+        "Cache hits cost 0.1x base input on most models, 0.05x on Opus 5.5 and Sonnet 5.5, and 0.025x on Fable and Mythos 5.1 and 5.2. The video’s “90% off” is the standard rate; current models save more."
       ],
       "docs": [
         {
@@ -112,7 +119,7 @@
       "short": "Worktrees",
       "title": "Run parallel agents without overwriting each other",
       "takeaway": "Two sessions in one folder share one working copy. Give each session its own worktree.",
-      "verified": "2026-11-21",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/ckAIrimH3og",
       "cover": "covers/03.jpg",
       "accent": "#2272B4",
@@ -134,9 +141,10 @@
         }
       ],
       "notes": [
-        "A subagent’s temporary worktree is removed automatically if it finishes without changes.",
+        "Claude Code can remove a subagent’s temporary worktree if the subagent makes no changes.",
         "Add `.claude/worktrees/` to your `.gitignore`.",
-        "New worktrees branch from your default branch. Set `\"worktree\": {\"baseRef\": \"head\"}` in settings.json to branch from your current work instead."
+        "New worktrees branch from your default branch. Set `\"worktree\": {\"baseRef\": \"head\"}` in settings.json to branch from your current work instead.",
+        "Agents in one folder share every file. Claude’s Edit tool re-reads a file that changed underneath it, but a full-file write or a shell command can still undo the other agent’s work. The video’s “work is gone” is the worst case."
       ],
       "docs": [
         {
@@ -151,7 +159,7 @@
       "short": "Context",
       "title": "Your Claude Code session isn't empty",
       "takeaway": "CLAUDE.md, auto memory, MCP tool names and skill descriptions load before you type. Check `/context`.",
-      "verified": "2026-11-22",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/eOJiTJ4XXdU",
       "cover": "covers/04.jpg",
       "accent": "#5856D6",
@@ -168,7 +176,7 @@
         }
       ],
       "notes": [
-        "Only your user and project CLAUDE.md load at session start. CLAUDE.md files in subfolders load when Claude works there.",
+        "CLAUDE.md and CLAUDE.local.md files in your working directory and the folders above it load at session start, along with your user and any managed CLAUDE.md. Ones in subfolders load when Claude works there.",
         "MCP tool names and server instructions load at start; full tool schemas stay deferred until a tool is used.",
         "The 7,850-token figure in the video is the docs’ illustrative example session. Your numbers depend on your setup."
       ],
@@ -192,8 +200,8 @@
       "n": "05",
       "short": "Don’t ask again",
       "title": "Claude Code’s “Don’t ask again” writes a file",
-      "takeaway": "Each “Yes, and don’t ask again” becomes an allow rule in `.claude/settings.local.json` at the repo root.",
-      "verified": "2026-11-23",
+      "takeaway": "Each “Yes, and don’t ask again” becomes an allow rule in `.claude/settings.local.json`, usually at the repo root.",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/y0d8X1Lf--s",
       "cover": "covers/05.jpg",
       "accent": "#2272B4",
@@ -211,8 +219,9 @@
       ],
       "notes": [
         "The rule applies to every session in the repo, including subdirectories and worktrees.",
+        "Outside a git repo, on Windows, when the repo root is your home directory, or when you don’t own the repo root, the file stays next to `.claude/settings.json` instead.",
         "The first time Claude Code writes the file in a repo that doesn’t already ignore it, it adds `**/.claude/settings.local.json` to your global git excludes.",
-        "Rules are plain command text. Keep tokens out of commands you approve for good.",
+        "Rules are plain command text. Since Claude Code v2.1.323, a rule that looks like it holds a secret, or would be saved to a git-tracked `settings.local.json`, lasts for the session only. That check is a guess, so keep tokens in env vars anyway.",
         "Run `/permissions` to see every rule and the settings file it came from."
       ],
       "docs": [
@@ -232,7 +241,7 @@
       "short": "Hooks",
       "title": "A rule in CLAUDE.md isn’t a rule",
       "takeaway": "CLAUDE.md is context Claude tries to follow. A PreToolUse hook blocks the action, in every permission mode.",
-      "verified": "2026-11-23",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/qzJ8n1p0dl4",
       "cover": "covers/06.jpg",
       "accent": "#AF52DE",
@@ -250,9 +259,10 @@
       ],
       "notes": [
         "Exit 0 hands the call to the normal permission flow.",
-        "The script needs jq installed. Without it, it exits 0 and blocks nothing.",
+        "If jq is missing or the hook input can’t be read, the script blocks the call instead of letting it through.",
         "The grep matches that exact text only, so extend it for variants like `rm -fr`.",
-        "A hook’s block holds in every permission mode, including bypassPermissions."
+        "A hook’s block holds in every permission mode, including bypassPermissions.",
+        "In a personal setup without managed settings or a Team or Enterprise login, an installed mod can approve a call that a PreToolUse hook blocked."
       ],
       "docs": [
         {
@@ -275,7 +285,7 @@
       "short": "Subagents",
       "title": "Subagents save context, not usage",
       "takeaway": "A subagent keeps your context clean, but its requests count toward the same usage limits. Give simple ones a cheaper model.",
-      "verified": "2026-11-25",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/pI_PVISDvYI",
       "cover": "covers/07.jpg",
       "accent": "#2272B4",
@@ -318,7 +328,7 @@
       "short": "/loop",
       "title": "/loop is for this session, not next week",
       "takeaway": "`/loop` turns a prompt into a cron job that lives inside your current session. For schedules that outlast it, use a Desktop or cloud scheduled task.",
-      "verified": "2026-11-25",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/b4urAcnbZwo",
       "cover": "covers/08.jpg",
       "accent": "#1B3139",
@@ -358,7 +368,7 @@
       "short": "CLAUDE.md size",
       "title": "Keep CLAUDE.md under 200 lines",
       "takeaway": "Longer CLAUDE.md files cost more context and reduce adherence. Keep every-session facts, and move the rest to path-scoped rules and skills.",
-      "verified": "2026-11-25",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/WPI0KJfYRjo",
       "cover": "covers/09.jpg",
       "accent": "#2272B4",
@@ -397,8 +407,8 @@
       "n": "10",
       "short": "/fast cost",
       "title": "Claude Code’s /fast has a hidden cost",
-      "takeaway": "Fast mode is up to 2.5x faster at 2x the price per token. Turn it on at the start of a session: mid-conversation, the next request rereads everything uncached at the fast rate.",
-      "verified": "2026-11-25",
+      "takeaway": "Fast mode is up to 2.5x faster at 2x the price per token. Turn it on at the start of a session: mid-conversation, the whole conversation so far is billed as a cache write at the fast rate.",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/DN1SfI-Wm1A",
       "cover": "covers/10.jpg",
       "accent": "#5856D6",
@@ -415,11 +425,11 @@
         }
       ],
       "notes": [
-        "Fast mode prices per million input / output tokens: $8 / $40 on Opus 5.5, $16 / $80 on Fable 5.2, $10 / $50 on Opus 5 and Opus 4.8. That is 2x each model’s standard rate.",
+        "Fast mode prices per million input / output tokens: $8 / $40 on Opus 5.5, $16 / $80 on Fable 5.2, $10 / $50 on Opus 5. That is 2x each model’s standard rate.",
         "On a Pro, Max, Ultra, Team or Enterprise plan, fast mode bills usage credits only, even with plan usage left. Usage credits must be on, and Team and Enterprise need an Owner to enable fast mode.",
         "Fast and standard speed keep separate caches. Each later toggle rereads uncached whatever the other speed hasn’t cached, including Claude Code’s own fallback to standard speed after a rate limit.",
-        "The $1.20 and $0.06 in the video are API list prices for one 150,000-token read on Opus 5.5: at least $8 per million uncached (a cache write costs more), 0.05x that as a cache hit. Across a whole session, fast mode from the start also pays 2x on every earlier turn.",
-        "Fast mode for Opus 4.8 is removed on November 30, 2026. Opus 5.5 needs Claude Code v2.1.280 or later."
+        "The video says $1.20 for turning it on at 150,000 tokens on Opus 5.5. The docs bill that first switch as a cache write, so at API list price it’s about $1.50 with the default 5-minute cache (1.25x of $8 per million). A cache hit with fast mode already on is about $0.06 (0.05x). Across a whole session, fast mode from the start also pays 2x on every earlier turn.",
+        "Fast mode for Opus 4.8 was removed on November 30, 2026; those requests now fail. Opus 5.5 needs Claude Code v2.1.280 or later."
       ],
       "docs": [
         {
@@ -442,7 +452,7 @@
       "short": "/rewind",
       "title": "/rewind skips files only Bash touched",
       "takeaway": "/rewind restores edits made with Claude’s file tools. A file that only Bash changed stays as it is. Commit before a risky turn.",
-      "verified": "2026-11-25",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/rWiYjyJBPVc",
       "cover": "covers/11.jpg",
       "accent": "#2272B4",
@@ -478,7 +488,7 @@
       "short": "AGENTS.md",
       "title": "Claude Code reads AGENTS.md. 4 things trip it up",
       "takeaway": "Claude Code reads AGENTS.md only when no CLAUDE.md or CLAUDE.local.md exists here or above. Import it with @AGENTS.md instead of describing it.",
-      "verified": "2026-11-25",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/eCi_O_MLv5w",
       "cover": "covers/12.jpg",
       "accent": "#2272B4",
@@ -514,7 +524,7 @@
       "short": "Deny vs allow",
       "title": "A broad deny beats your narrow allow",
       "takeaway": "Rules run deny, then ask, then allow, and the first match wins. An allow can’t carve an exception out of a deny, so keep denies narrow.",
-      "verified": "2026-11-25",
+      "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/kYvhBo8Rjc4",
       "cover": "covers/13.jpg",
       "accent": "#2272B4",
