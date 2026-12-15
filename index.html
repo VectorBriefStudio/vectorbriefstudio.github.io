@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 13</span>
+        <span class="count" aria-live="polite">1 / 14</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-deny-beats-allow" aria-controls="deny-beats-allow" aria-selected="true" style="--accent:#2272B4"><span class="n">13</span>Deny vs allow</button>
+      <button type="button" role="tab" id="tab-iphone-widget" aria-controls="iphone-widget" aria-selected="true" style="--accent:#AF52DE"><span class="n">30</span>iPhone widget</button>
+      <button type="button" role="tab" id="tab-deny-beats-allow" aria-controls="deny-beats-allow" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">13</span>Deny vs allow</button>
       <button type="button" role="tab" id="tab-agents-md" aria-controls="agents-md" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">12</span>AGENTS.md</button>
       <button type="button" role="tab" id="tab-rewind-bash" aria-controls="rewind-bash" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">11</span>/rewind</button>
       <button type="button" role="tab" id="tab-fast-mode" aria-controls="fast-mode" aria-selected="false" tabindex="-1" style="--accent:#5856D6"><span class="n">10</span>/fast cost</button>
@@ -140,8 +141,14 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="iphone-widget" role="tabpanel" aria-labelledby="tab-iphone-widget" aria-roledescription="slide" style="--accent:#AF52DE">
+        <a class="poster" href="https://www.youtube.com/shorts/TZBmDcamif8" aria-label="Watch brief 30 on YouTube"><img src="covers/30.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 30</p><h3>Claude can build your iPhone widget</h3></div>
+        <p class="take">Ask for one in a chat, then add it to your Home Screen. Making or changing a widget counts toward your usage limits, and so does each answer it gets from Claude.</p>
+        <div class="body"><p class="lead-in">Paste this, then change the goal to suit you:</p><div class="snip"><div class="snip-head"><span class="path">Claude app, any chat</span><button class="copy" type="button" data-target="s-iphone-widget-0">Copy</button></div><pre id="s-iphone-widget-0"><code>Make me a water tracker widget. Set the goal to 10.</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>Custom widgets are in beta on the Pro, Max and Ultra plans and need iOS 26.4 or later.</li><li>Each widget can ask Claude 30 times a day on each device.</li><li>To add it, open the Claude app once, then touch and hold the Home Screen and tap Edit, then Add Widget. Choose Claude, swipe to Widgets in the size you want and tap Add Widget. Tap Choose in the sheet, then tap your widget.</li><li>The standard Claude widget is separate and works on iOS 18 and above.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-15: <a href="https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios">Make your own widgets</a> · <a href="https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios">Claude widgets on iOS</a></p></div>
+      </article>
       <article class="slide" id="deny-beats-allow" role="tabpanel" aria-labelledby="tab-deny-beats-allow" aria-roledescription="slide" style="--accent:#2272B4">
-        <a class="poster" href="https://www.youtube.com/shorts/kYvhBo8Rjc4" aria-label="Watch brief 13 on YouTube"><img src="covers/13.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/kYvhBo8Rjc4" aria-label="Watch brief 13 on YouTube"><img src="covers/13.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 13</p><h3>A broad deny beats your narrow allow</h3></div>
         <p class="take">Rules run deny, then ask, then allow, and the first match wins. An allow can’t carve an exception out of a deny, so keep denies narrow.</p>
         <div class="body"><p class="lead-in">Narrow denies, then the allow you need:</p><div class="snip"><div class="snip-head"><span class="path">.claude/settings.json</span><button class="copy" type="button" data-target="s-deny-beats-allow-0">Copy</button></div><pre id="s-deny-beats-allow-0"><code>{

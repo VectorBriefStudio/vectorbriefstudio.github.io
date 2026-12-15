@@ -19,6 +19,7 @@ Copy-paste configs from Vector Brief videos: visual briefs on AI and the systems
 | 11 | /rewind skips files only Bash touched | [11-rewind](11-rewind) | [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Changelog](https://code.claude.com/docs/en/changelog) |
 | 12 | Claude Code reads AGENTS.md. 4 things trip it up | [12-agents-md](12-agents-md) | [Memory: AGENTS.md](https://code.claude.com/docs/en/memory) |
 | 13 | A broad deny beats your narrow allow | [13-deny-beats-allow](13-deny-beats-allow) | [Permissions](https://code.claude.com/docs/en/permissions) |
+| 30 | Claude can build your iPhone widget | [30-iphone-widget](30-iphone-widget) | [Make your own widgets](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios), [Claude widgets on iOS](https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios) |
 
 Watch: [YouTube](https://www.youtube.com/@VectorBriefStudio) · [Instagram](https://www.instagram.com/vectorbriefstudios/) · [Facebook](https://www.facebook.com/profile.php?id=61596500894799) · Business: vectorlogic.yt@gmail.com
 

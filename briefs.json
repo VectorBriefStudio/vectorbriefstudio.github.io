@@ -553,6 +553,40 @@
           "url": "https://code.claude.com/docs/en/permissions"
         }
       ]
+    },
+    {
+      "id": "iphone-widget",
+      "n": "30",
+      "short": "iPhone widget",
+      "title": "Claude can build your iPhone widget",
+      "takeaway": "Ask for one in a chat, then add it to your Home Screen. Making or changing a widget counts toward your usage limits, and so does each answer it gets from Claude.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/TZBmDcamif8",
+      "cover": "covers/30.jpg",
+      "accent": "#AF52DE",
+      "snippets": [
+        {
+          "file": "30-iphone-widget/prompt.txt",
+          "where": "Claude app, any chat",
+          "intro": "Paste this, then change the goal to suit you:"
+        }
+      ],
+      "notes": [
+        "Custom widgets are in beta on the Pro, Max and Ultra plans and need iOS 26.4 or later.",
+        "Each widget can ask Claude 30 times a day on each device.",
+        "To add it, open the Claude app once, then touch and hold the Home Screen and tap Edit, then Add Widget. Choose Claude, swipe to Widgets in the size you want and tap Add Widget. Tap Choose in the sheet, then tap your widget.",
+        "The standard Claude widget is separate and works on iOS 18 and above."
+      ],
+      "docs": [
+        {
+          "label": "Make your own widgets",
+          "url": "https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios"
+        },
+        {
+          "label": "Claude widgets on iOS",
+          "url": "https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios"
+        }
+      ]
     }
   ]
 }
