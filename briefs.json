@@ -305,7 +305,8 @@
         "With `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` on, the `model` field in each subagent is ignored. Forks still run on your main conversation’s model.",
         "Run `/tasks` while a subagent works to see which model it runs on.",
         "On a Pro, Max, Ultra, Team or Enterprise plan, `/usage` shows the share of your usage that went to subagents.",
-        "The 420 and 9,890 token counts in the video are the docs’ illustrative example session. Agent teams in plan mode use about 7x the tokens of a standard session."
+        "The 420 and 9,890 token counts in the video are the docs’ illustrative example session. Agent teams in plan mode use about 7x the tokens of a standard session.",
+        "Since December 2026 the docs list “use subagents to protect your context window” as advice current models have made unnecessary: running out of context is rarely the problem anymore. Subagents still help with parallel work, noisy output and independent review, at extra token cost."
       ],
       "docs": [
         {
@@ -319,6 +320,10 @@
         {
           "label": "Context window",
           "url": "https://code.claude.com/docs/en/context-window"
+        },
+        {
+          "label": "Best practices: what you can stop doing",
+          "url": "https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing"
         }
       ]
     },
