@@ -1,0 +1,11 @@
+DELETE (workarounds for older models)
+- IMPORTANT or ALL CAPS emphasis
+- "think hard", "think harder", "be thorough"
+- "delegate to a subagent" for a better answer
+- architecture and file-layout notes Claude can read from the repo
+
+CONVERT (rules that can't bend)
+- "NEVER edit migrations/"  becomes  a hook or a deny rule
+
+THEN RUN
+/doctor prompt-audit

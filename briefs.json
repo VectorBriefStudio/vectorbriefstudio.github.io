@@ -587,6 +587,161 @@
           "url": "https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios"
         }
       ]
+    },
+    {
+      "id": "effort-per-model",
+      "n": "15",
+      "short": "Effort",
+      "title": "Your effort setting skips Opus 5.5",
+      "takeaway": "Opus 5.5 and newer models ignore the old top-level effortLevel in your user settings. Save a level per model with /effort, then Enter.",
+      "verified": "2026-12-17",
+      "video": "https://www.youtube.com/shorts/wcH2xbZmZLM",
+      "cover": "covers/15.jpg",
+      "accent": "#5856D6",
+      "snippets": [
+        {
+          "file": "15-effort-per-model/settings.json",
+          "where": "~/.claude/settings.json",
+          "intro": "Keep Opus 5.5 at high while other models use their own saved or default levels. Running `/effort` on that model and pressing `Enter` writes the same entry. Needs v2.1.251 or later:"
+        }
+      ],
+      "notes": [
+        "Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.2 default to `medium`. Opus 4.7 defaults to `xhigh`, and other models with effort levels default to `high`.",
+        "The docs suggest starting at `medium` when you move from Opus 5 to Opus 5.5, rather than carrying your old level over.",
+        "In the `/effort` slider or the `/model` picker, `Enter` saves the level as that model’s default and `s` applies it to this session only (v2.1.257 or later). `/effort auto` clears the saved level.",
+        "A top-level `effortLevel` still sets the default for every model in project, local or managed settings, or when passed with `--settings`.",
+        "`CLAUDE_CODE_EFFORT_LEVEL` comes first, then a level you pick in the session, then `--effort`, then settings, then the model’s default. An effort cap can still lower the result.",
+        "`max` lasts for the current session only, unless you set it with `CLAUDE_CODE_EFFORT_LEVEL`."
+      ],
+      "docs": [
+        {
+          "label": "Model config: effort",
+          "url": "https://code.claude.com/docs/en/model-config"
+        },
+        {
+          "label": "Settings reference",
+          "url": "https://code.claude.com/docs/en/settings-reference"
+        }
+      ]
+    },
+    {
+      "id": "headless-trust",
+      "n": "14",
+      "short": "claude -p",
+      "title": "claude -p runs a repo’s hooks without asking",
+      "takeaway": "A -p run never shows the trust dialog: it runs the project’s hooks and connects its .mcp.json servers. Decide what an unknown repo may run first.",
+      "verified": "2026-12-17",
+      "video": "https://www.youtube.com/shorts/_Eec-PdyHAA",
+      "cover": "covers/14.jpg",
+      "accent": "#1B3139",
+      "snippets": [
+        {
+          "file": "14-headless-trust/commands.sh",
+          "where": "terminal",
+          "intro": "Three ways to limit `claude -p` on a repo you didn’t write:"
+        }
+      ],
+      "notes": [
+        "This applies even in a folder you’ve never trusted, and to `.mcp.json` servers nobody has approved.",
+        "The repo’s `permissions.allow` rules and `additionalDirectories` stay unused until you trust the folder. Claude Code warns `this workspace has not been trusted`.",
+        "`--bare` doesn’t use your claude.ai or Console login: set `ANTHROPIC_API_KEY`, or pass an `apiKeyHelper` in `--settings`. The project’s `env` block and helpers such as `awsAuthRefresh` still apply.",
+        "`disableAllHooks` in your user settings alone isn’t enough, because the repo’s project settings can set it back to `false`. Pass it with `--settings`.",
+        "To reject a `.mcp.json` server by name in every session type, add a `disabledMcpjsonServers` entry.",
+        "The docs say `--bare` will become the default for `-p` in a future release."
+      ],
+      "docs": [
+        {
+          "label": "Headless: bare mode",
+          "url": "https://code.claude.com/docs/en/headless"
+        },
+        {
+          "label": "Permissions: before you trust a folder",
+          "url": "https://code.claude.com/docs/en/permissions"
+        },
+        {
+          "label": "Hooks",
+          "url": "https://code.claude.com/docs/en/hooks"
+        }
+      ]
+    },
+    {
+      "id": "claude-md-cleanup",
+      "n": "17",
+      "short": "CLAUDE.md cleanup",
+      "title": "4 CLAUDE.md lines Anthropic says to delete",
+      "takeaway": "Delete the workarounds current models no longer need. Turn rules that can’t bend into hooks or deny rules, then run /doctor prompt-audit.",
+      "verified": "2026-12-17",
+      "video": "https://www.youtube.com/shorts/mYYALzmfxP0",
+      "cover": "covers/17.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "17-claude-md-cleanup/checklist.txt",
+          "where": "your CLAUDE.md",
+          "intro": "Delete or convert:"
+        }
+      ],
+      "notes": [
+        "Current models follow a plainly worded line, and piling on emphasis mostly makes Claude over-apply the rule. If a line gets lost in a long file, shorten the file.",
+        "`think hard` is ordinary prompt text that nudges Claude within its effort setting. Use `/effort` to change the level. `ultrathink` still asks for deeper reasoning on a single turn.",
+        "Handing the same task to a subagent doesn’t make the answer better. A fresh reviewer does help, because it hasn’t seen your reasoning.",
+        "Claude reads the repo itself, so only write down what isn’t in there.",
+        "`/doctor prompt-audit` needs v2.1.283 or later. It checks your CLAUDE.md, CLAUDE.local.md and AGENTS.md files, plus the rules, skills, commands, subagents and output styles under `.claude/` and `~/.claude/`. Nothing changes until you ask Claude to apply the edits."
+      ],
+      "docs": [
+        {
+          "label": "Best practices: what you can stop doing",
+          "url": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "label": "Memory: audit your instruction files",
+          "url": "https://code.claude.com/docs/en/memory"
+        }
+      ]
+    },
+    {
+      "id": "plan-mode",
+      "n": "18",
+      "short": "Plan mode",
+      "title": "Your files aren’t safe in Claude Code plan mode",
+      "takeaway": "Plan mode limits Claude’s file tools, not the shell: a command that runs during planning can change your files. Make planning ask first, and deny what you never want run.",
+      "verified": "2026-12-17",
+      "video": "https://www.youtube.com/shorts/Zaa7WMVIwhI",
+      "cover": "covers/18.jpg",
+      "accent": "#5856D6",
+      "snippets": [
+        {
+          "file": "18-plan-mode/settings.json",
+          "where": "~/.claude/settings.json",
+          "intro": "Make planning prompt for shell commands outside the built-in read-only set, and deny the ones you never want:"
+        }
+      ],
+      "notes": [
+        "The first match applies. With bypass permissions available in an interactive terminal, edits and commands can run without a prompt, whatever `useAutoModeDuringPlan` says. With auto mode available and that setting on (the default), the classifier reviews shell commands instead of asking you. Otherwise you get the prompt.",
+        "Deny rules block in every mode, but `Bash(rm *)` only matches the command as written. It doesn’t stop `/bin/rm` or `bash -c 'rm …'`, and it isn’t a security boundary. A bare `Bash` deny removes the Bash tool entirely.",
+        "Since v2.1.346, `/plan` can open a sidebar instead, in fullscreen mode on a terminal at least 110 columns wide. You then stay in your current permission mode, so Claude can make any edit that mode allows while it plans. For plan mode itself, start with `claude --permission-mode plan`.",
+        "At the plan approval prompt, press `Esc` before `Shift+Tab`. `Shift+Tab` there approves the plan.",
+        "`useAutoModeDuringPlan` works in user, local or managed settings, not in a project’s `.claude/settings.json`.",
+        "Bash sandboxing doesn’t prevent this: by default, sandboxed commands can still write to the folder you started Claude Code in."
+      ],
+      "docs": [
+        {
+          "label": "Permission modes: plan mode",
+          "url": "https://code.claude.com/docs/en/permission-modes"
+        },
+        {
+          "label": "Permissions",
+          "url": "https://code.claude.com/docs/en/permissions"
+        },
+        {
+          "label": "Settings reference",
+          "url": "https://code.claude.com/docs/en/settings-reference"
+        },
+        {
+          "label": "Sandboxing",
+          "url": "https://code.claude.com/docs/en/sandboxing"
+        }
+      ]
     }
   ]
 }

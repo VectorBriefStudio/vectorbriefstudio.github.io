@@ -1,0 +1,6 @@
+{
+  "useAutoModeDuringPlan": false,
+  "permissions": {
+    "deny": ["Bash(rm *)"]
+  }
+}

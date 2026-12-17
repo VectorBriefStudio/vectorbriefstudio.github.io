@@ -20,6 +20,10 @@ Copy-paste configs from Vector Brief videos: visual briefs on AI and the systems
 | 12 | Claude Code reads AGENTS.md. 4 things trip it up | [12-agents-md](12-agents-md) | [Memory: AGENTS.md](https://code.claude.com/docs/en/memory) |
 | 13 | A broad deny beats your narrow allow | [13-deny-beats-allow](13-deny-beats-allow) | [Permissions](https://code.claude.com/docs/en/permissions) |
 | 30 | Claude can build your iPhone widget | [30-iphone-widget](30-iphone-widget) | [Make your own widgets](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios), [Claude widgets on iOS](https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios) |
+| 15 | Your effort setting skips Opus 5.5 | [15-effort-per-model](15-effort-per-model) | [Model config: effort](https://code.claude.com/docs/en/model-config), [Settings reference](https://code.claude.com/docs/en/settings-reference) |
+| 14 | claude -p runs a repo's hooks without asking | [14-headless-trust](14-headless-trust) | [Headless: bare mode](https://code.claude.com/docs/en/headless), [Permissions: before you trust a folder](https://code.claude.com/docs/en/permissions), [Hooks](https://code.claude.com/docs/en/hooks) |
+| 17 | 4 CLAUDE.md lines Anthropic says to delete | [17-claude-md-cleanup](17-claude-md-cleanup) | [Best practices: what you can stop doing](https://code.claude.com/docs/en/best-practices), [Memory: audit your instruction files](https://code.claude.com/docs/en/memory) |
+| 18 | Your files aren't safe in Claude Code plan mode | [18-plan-mode](18-plan-mode) | [Permission modes: plan mode](https://code.claude.com/docs/en/permission-modes), [Permissions](https://code.claude.com/docs/en/permissions), [Settings reference](https://code.claude.com/docs/en/settings-reference), [Sandboxing](https://code.claude.com/docs/en/sandboxing) |
 
 Watch: [YouTube](https://www.youtube.com/@VectorBriefStudio) · [Instagram](https://www.instagram.com/vectorbriefstudios/) · [Facebook](https://www.facebook.com/profile.php?id=61596500894799) · Business: vectorlogic.yt@gmail.com
 
