@@ -717,7 +717,7 @@
         }
       ],
       "notes": [
-        "The first match applies. With bypass permissions available in an interactive terminal, edits and commands can run without a prompt, whatever `useAutoModeDuringPlan` says. With auto mode available and that setting on (the default), the classifier reviews shell commands instead of asking you. Otherwise you get the prompt.",
+        "The first match applies. With bypass permissions available in an interactive terminal, edits and commands can run without a prompt, whatever `useAutoModeDuringPlan` says. With auto mode available and that setting on (the default), the classifier reviews shell commands instead of asking you, except for some `rm` and `rmdir` commands that target critical paths, such as your home or working directory. Otherwise you get the prompt.",
         "Deny rules block in every mode, but `Bash(rm *)` only matches the command as written. It doesn’t stop `/bin/rm` or `bash -c 'rm …'`, and it isn’t a security boundary. A bare `Bash` deny removes the Bash tool entirely.",
         "Since v2.1.346, `/plan` can open a sidebar instead, in fullscreen mode on a terminal at least 110 columns wide. You then stay in your current permission mode, so Claude can make any edit that mode allows while it plans. For plan mode itself, start with `claude --permission-mode plan`.",
         "At the plan approval prompt, press `Esc` before `Shift+Tab`. `Shift+Tab` there approves the plan.",
