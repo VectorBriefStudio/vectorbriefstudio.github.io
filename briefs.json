@@ -566,7 +566,7 @@
       "accent": "#AF52DE",
       "snippets": [
         {
-          "file": "30-iphone-widget/prompt.txt",
+          "file": "14-iphone-widget/prompt.txt",
           "where": "Claude app, any chat",
           "intro": "Paste this, then change the goal to suit you:"
         }
@@ -636,7 +636,7 @@
       "accent": "#1B3139",
       "snippets": [
         {
-          "file": "14-headless-trust/commands.sh",
+          "file": "16-headless-trust/commands.sh",
           "where": "terminal",
           "intro": "Three ways to limit `claude -p` on a repo you didn’t write:"
         }
@@ -800,12 +800,12 @@
       "accent": "#2272B4",
       "snippets": [
         {
-          "file": "21-scoped-instructions/api-rule.md",
+          "file": "20-scoped-instructions/api-rule.md",
           "where": ".claude/rules/api.md",
           "intro": "A rule that loads only when Claude works with matching files:"
         },
         {
-          "file": "21-scoped-instructions/SKILL.md",
+          "file": "20-scoped-instructions/SKILL.md",
           "where": ".claude/skills/deploy/SKILL.md",
           "intro": "A long procedure as a skill: only the description stays in context until it's used."
         }
