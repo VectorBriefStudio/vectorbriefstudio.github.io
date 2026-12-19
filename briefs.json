@@ -871,8 +871,8 @@
           "url": "https://code.claude.com/docs/en/sessions#branch-a-session"
         },
         {
-          "label": "Manage sessions: Resume a previous session",
-          "url": "https://code.claude.com/docs/en/sessions#resume-a-previous-session"
+          "label": "Manage sessions: Resume a session",
+          "url": "https://code.claude.com/docs/en/sessions#resume-a-session"
         },
         {
           "label": "Agent view",
