@@ -43,7 +43,7 @@ h1{font-weight:500;font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacin
 .file b{display:block;font:500 14px var(--mono);margin:0 0 2px}
 .file span{color:var(--muted);font-size:15px}
 .note{color:var(--muted);font-size:15px}
-pre{margin:0 0 10px;padding:12px;background:var(--oat);border:1px solid var(--hair);border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13.5px/1.55 var(--mono);color:var(--ink)}
+pre{margin:0 0 10px;padding:12px;background:var(--oat);border:1px solid var(--hair);border-radius:6px;white-space:pre;overflow-x:auto;font:400 13.5px/1.55 var(--mono);color:var(--ink)}
 code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.88em;background:var(--oat);padding:1px 4px;border-radius:4px}
 pre code{background:none;padding:0;font-size:inherit}
 .check{list-style:none;padding-left:0 !important}
@@ -69,11 +69,11 @@ footer p{margin:0 0 8px}
     <h1>First Session Starter</h1>
     <p class="lede">You downloaded the starter. Here is how to use it, in five short steps. Everything in the kit was checked against the official Claude Code docs on 19 Dec 2026 (newest release then: v2.1.353).</p>
     <ol class="toc">
-      <li><a href="#inside"><span class="n">1</span>What's inside</a></li>
-      <li><a href="#where"><span class="n">2</span>Where CLAUDE.md goes</a></li>
+      <li><a href="#inside"><span class="n">1</span>Inside</a></li>
+      <li><a href="#where"><span class="n">2</span>Where it goes</a></li>
       <li><a href="#fill"><span class="n">3</span>Fill it in</a></li>
-      <li><a href="#checklist"><span class="n">4</span>The checklist</a></li>
-      <li><a href="#loaded"><span class="n">5</span>Check it loaded</a></li>
+      <li><a href="#checklist"><span class="n">4</span>Checklist</a></li>
+      <li><a href="#loaded"><span class="n">5</span>Did it load?</a></li>
     </ol>
   </section>
 
@@ -107,8 +107,8 @@ footer p{margin:0 0 8px}
       <li><b>Be concrete enough to check:</b> "Run npm test before committing", not "Test your changes".</li>
       <li><b>Stay under 200 lines.</b> Longer files use more context and are followed less reliably.</li>
     </ul>
-    <p class="note">The grey notes in the template are block-level HTML comments. They're stripped before CLAUDE.md reaches Claude, so they cost no context. Keep them as reminders or delete them.</p>
-    <p class="note">CLAUDE.md is context, not enforced settings. If something must never or always happen, use a permission rule or a hook (checklist, section 3). Writing IMPORTANT or ALL CAPS doesn't fix a line that keeps being missed.</p>
+    <p class="note">The grey notes in the template are block-level HTML comments. They're stripped before CLAUDE.md reaches Claude, so they cost no context. (Claude still sees them if it opens the file itself.) Keep them as reminders or delete them.</p>
+    <p class="note">CLAUDE.md is context, not enforced settings. If something must never or always happen, use a permission rule or a hook (<code>SETUP-CHECKLIST.md</code>, section 3). Writing IMPORTANT or ALL CAPS usually won't fix a line that keeps being missed.</p>
   </section>
 
   <section class="step" id="checklist">
@@ -120,14 +120,18 @@ footer p{margin:0 0 8px}
       <li><b>Turn "never" rules into settings.</b> Create <code>.claude/settings.json</code> with permission rules, then test them. A <code>deny</code> rule holds in every permission mode, auto mode included.</li>
       <li><b>Optional: no co-author line in commits.</b> Set <code>attribution.commit</code> to an empty string in <code>~/.claude/settings.json</code>.</li>
       <li><b>Habits for each session.</b> One job per session, plan before big changes, watch the first minute, ask for evidence.</li>
-      <li><b>Keep it tidy.</b> Add a line when Claude makes the same mistake twice, and move rules for one part of the project into <code>.claude/rules/</code>.</li>
+      <li><b>Keep it tidy.</b> Add a line when Claude makes the same mistake twice, and move rules for one part of the project into <code>.claude/rules/</code> with a <code>paths</code> list, so they load only when Claude reads or edits a matching file.</li>
       <li><b>Know the defaults.</b> Which mode new sessions start in, and what's read again after <code>/compact</code>.</li>
     </ol>
     <p>The starting point for section 3, from the checklist:</p>
     <pre><code>{
   "permissions": {
     "ask": ["Bash(git push *)"],
-    "deny": ["Read(./.env)", "Read(./.env.local)", "Read(./secrets/**)"]
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./secrets/**)"
+    ]
   }
 }</code></pre>
     <p class="note">The checklist ends with the names of the official pages it was checked against, if you want to check again. Claude Code changes often.</p>
@@ -138,7 +142,7 @@ footer p{margin:0 0 8px}
     <ul class="check">
       <li>Start a new Claude Code session in your project folder.</li>
       <li>Run <code>/context all</code>.</li>
-      <li>Look under <b>Memory files</b>. Your CLAUDE.md should be listed there.</li>
+      <li>Look under <b>Memory Files</b>. Your CLAUDE.md should be listed there.</li>
     </ul>
     <p class="note">To open and edit your memory files from inside a session, run <code>/memory</code>.</p>
   </section>
