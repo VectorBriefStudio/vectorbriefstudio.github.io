@@ -742,6 +742,234 @@
           "url": "https://code.claude.com/docs/en/sandboxing"
         }
       ]
+    },
+    {
+      "id": "model-fallback",
+      "n": "19",
+      "short": "Fallback",
+      "title": "Your CLAUDE.md can cost you Opus 5.5 all session",
+      "takeaway": "A flagged request can move your session to another model, even the first one, because it carries your CLAUDE.md and git status. Run /model to switch back, or set switchModelsOnFlag to false to be asked first.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/uC9OQANHogA",
+      "cover": "covers/19.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "19-model-fallback/settings.json",
+          "where": "~/.claude/settings.json",
+          "intro": "Ask before switching models on a flagged request:"
+        },
+        {
+          "file": "19-model-fallback/fallback.txt",
+          "where": "cheat sheet",
+          "intro": "Where a flagged request goes, and how to get back:"
+        }
+      ],
+      "notes": [
+        "Fable models and Opus 5.5: biology-flagged requests re-run on Opus 5, cybersecurity-flagged requests re-run on Opus 4.8. Sonnet 5.5 and Opus 5 follow different rules (see the docs).",
+        "After a fallback, the session continues on the fallback model. Since v2.1.332 a footer line stays while a flagged message has your session on a different model, until you pick one with `/model`.",
+        "The first time a flagged request would switch models in an interactive session, Claude Code may ask whether to switch automatically from then on, and saves your answer as `switchModelsOnFlag`.",
+        "With `switchModelsOnFlag: false`, a `-p` run or SDK integration that cannot show the prompt ends the flagged turn with a refusal instead, and subagents fail instead of switching (v2.1.318+).",
+        "`claude --safe-mode` turns off CLAUDE.md, skills, plugins, hooks and MCP servers. Git status and directory names are still included.",
+        "If `availableModels` blocks the fallback model, no fallback occurs and the refusal is shown as an error."
+      ],
+      "docs": [
+        {
+          "label": "Model configuration: automatic model fallback",
+          "url": "https://code.claude.com/docs/en/model-config#automatic-model-fallback"
+        },
+        {
+          "label": "Settings reference: switchModelsOnFlag",
+          "url": "https://code.claude.com/docs/en/settings-reference#switchmodelsonflag"
+        },
+        {
+          "label": "Debug your config: safe mode",
+          "url": "https://code.claude.com/docs/en/debug-your-config#test-against-a-clean-configuration"
+        }
+      ]
+    },
+    {
+      "id": "claude-md-imports",
+      "n": "20",
+      "short": "Imports",
+      "title": "Your CLAUDE.md @imports still cost every token",
+      "takeaway": "Imports only organize CLAUDE.md: imported files load with it. Path-scoped rules and skills are what take tokens off every session.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/ymj_xJzCgTU",
+      "cover": "covers/20.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "21-scoped-instructions/api-rule.md",
+          "where": ".claude/rules/api.md",
+          "intro": "A rule that loads only when Claude works with matching files:"
+        },
+        {
+          "file": "21-scoped-instructions/SKILL.md",
+          "where": ".claude/skills/deploy/SKILL.md",
+          "intro": "A long procedure as a skill: only the description stays in context until it's used."
+        }
+      ],
+      "notes": [
+        "Imported files are expanded and loaded into context alongside the CLAUDE.md that references them, so splitting into @imports helps organization but doesn't reduce context.",
+        "Imports can nest recursively up to four hops deep, and every imported file loads.",
+        "A path-scoped rule loads when Claude uses Read, Write or Edit on a matching file, or reads one with a Bash command such as cat. `paths` only works in `.claude/rules/` files, not in an imported file.",
+        "Skill descriptions load at session start (unless `disable-model-invocation: true`); the full skill content loads when the skill is invoked.",
+        "Path-scoped rules that loaded during the session are summarized away by compaction and load again on the next matching file.",
+        "Run `/context all` in a new session and check **Memory files** to see what loaded at launch. The 4,000-token figures in the video are an illustrative example."
+      ],
+      "docs": [
+        {
+          "label": "Memory: import additional files",
+          "url": "https://code.claude.com/docs/en/memory#import-additional-files"
+        },
+        {
+          "label": "Memory: path-specific rules",
+          "url": "https://code.claude.com/docs/en/memory#path-specific-rules"
+        },
+        {
+          "label": "Skills",
+          "url": "https://code.claude.com/docs/en/skills"
+        },
+        {
+          "label": "Context window",
+          "url": "https://code.claude.com/docs/en/context-window"
+        }
+      ]
+    },
+    {
+      "id": "long-session-cost",
+      "n": "22",
+      "short": "Long sessions",
+      "title": "One line in Claude Code re-sends your whole session",
+      "takeaway": "Every request re-sends the full conversation, so a one-line question late in a long session still draws usage for all of it. Switching tasks? /clear.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/IMqpXWD5Njw",
+      "cover": "covers/22.jpg",
+      "accent": "#76B900",
+      "snippets": [
+        {
+          "file": "22-long-session/session-reset.txt",
+          "where": "Claude Code prompt",
+          "intro": "Switching tasks? Name the session, clear it, come back later:"
+        }
+      ],
+      "notes": [
+        "Claude Code sends your full conversation with every request, and each time Claude uses tools it sends another request carrying that batch of tool results.",
+        "With prompt caching, the history is re-read at the cached token rate. That rate is lower than base input on every model (0.1× on most, 0.05× on Opus 5.5 and Sonnet 5.5, 0.025× on Fable 5.1/5.2), but it still counts.",
+        "Your first message after a break longer than the cache lifetime misses the cache and reprocesses your full context.",
+        "`/clear [name]` starts a new conversation with empty context; pass a name to label the old one in the `/resume` picker. `/compact` keeps continuity but reads the whole conversation it summarizes.",
+        "The chart in the video is illustrative, not measured."
+      ],
+      "docs": [
+        {
+          "label": "Costs: why usage climbs in a long session",
+          "url": "https://code.claude.com/docs/en/costs#why-usage-climbs-in-a-long-session"
+        },
+        {
+          "label": "Costs: manage context proactively",
+          "url": "https://code.claude.com/docs/en/costs#manage-context-proactively"
+        },
+        {
+          "label": "Prompt caching (Claude Code)",
+          "url": "https://code.claude.com/docs/en/prompt-caching"
+        },
+        {
+          "label": "Commands: /clear, /rename, /resume",
+          "url": "https://code.claude.com/docs/en/commands"
+        }
+      ]
+    },
+    {
+      "id": "compact-or-clear",
+      "n": "23",
+      "short": "Compact vs clear",
+      "title": "Claude Code's /compact costs you. /clear doesn't.",
+      "takeaway": "/compact sends your whole history in a summary request and costs the most after the cache expires. /clear costs nothing but starts empty. Compact before you step away.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/MrJpTp7BB7M",
+      "cover": "covers/23.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "23-compact-or-clear/compact-or-clear.txt",
+          "where": "at the Claude Code prompt",
+          "intro": "Pick by whether you still need the thread:"
+        },
+        {
+          "file": "23-compact-or-clear/CLAUDE.md",
+          "where": "CLAUDE.md at the project root",
+          "intro": "Tell every compaction what to keep (the example from the costs page):"
+        }
+      ],
+      "notes": [
+        "To produce the summary, Claude Code sends a separate request that repeats your system prompt, tools and the history being summarized.",
+        "While the cache is warm, that request reads your prefix from the cache, so a mid-session /compact costs a fraction of what the context size suggests.",
+        "After a break longer than the cache lifetime (five minutes or one hour, depending on the TTL), the summarization request reprocesses the history as uncached input. That is why /compact costs the most when you resume an old session.",
+        "/clear starts a new conversation with empty context and costs nothing. Use /rename first so /resume can bring the old conversation back.",
+        "On the one-hour TTL, Claude Code can compact a long idle conversation by itself. Set idleCompaction to false to turn that off (v2.1.290+)."
+      ],
+      "docs": [
+        {
+          "label": "Costs: what uses tokens",
+          "url": "https://code.claude.com/docs/en/costs"
+        },
+        {
+          "label": "Prompt caching: compacting the conversation",
+          "url": "https://code.claude.com/docs/en/prompt-caching#compacting-the-conversation"
+        },
+        {
+          "label": "Commands: /clear, /compact, /resume",
+          "url": "https://code.claude.com/docs/en/commands"
+        },
+        {
+          "label": "Context window: what survives compaction",
+          "url": "https://code.claude.com/docs/en/context-window#what-survives-compaction"
+        }
+      ]
+    },
+    {
+      "id": "resume-fork",
+      "n": "21",
+      "short": "Fork, don't share",
+      "title": "Resume one Claude Code session in two terminals and messages can go missing",
+      "takeaway": "Two terminals resuming the same session write to one transcript, and messages from one of them can be missing later. Add --fork-session to each claude command, or run /branch inside a session.",
+      "verified": "2026-12-19",
+      "video": "https://www.youtube.com/shorts/jJNUgAEpU6A",
+      "cover": "covers/21.jpg",
+      "accent": "#5856D6",
+      "snippets": [
+        {
+          "file": "21-fork-session/commands.sh",
+          "where": "Terminal",
+          "intro": "Resume the same session in two windows as two forks:"
+        },
+        {
+          "file": "21-fork-session/in-session.txt",
+          "where": "Claude Code prompt",
+          "intro": "Already inside the session? Copy the conversation and switch into the copy (the name is optional):"
+        }
+      ],
+      "notes": [
+        "The docs: if you resume the same session in two terminals or two `claude -p` runs at the same time, both write to one transcript, and when you resume that session later, messages from one of them can be missing.",
+        "Sessions created with `/branch` or `--fork-session` get their own session IDs and appear as separate rows in the session picker. The original is unchanged on disk; return to it with `/resume <original-name>`.",
+        "`/branch` keeps your \"Allow for this session\" permission grants because the branch runs in the same process. A `--fork-session` process starts without them, so you approve again there.",
+        "If the session is a background session that is still running (agent view), `claude --resume` opens that running session instead of loading a second copy (since v2.1.285)."
+      ],
+      "docs": [
+        {
+          "label": "Manage sessions: Branch a session",
+          "url": "https://code.claude.com/docs/en/sessions#branch-a-session"
+        },
+        {
+          "label": "Manage sessions: Resume a previous session",
+          "url": "https://code.claude.com/docs/en/sessions#resume-a-previous-session"
+        },
+        {
+          "label": "Agent view",
+          "url": "https://code.claude.com/docs/en/agent-view"
+        }
+      ]
     }
   ]
 }

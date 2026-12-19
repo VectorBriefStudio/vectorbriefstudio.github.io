@@ -1,0 +1,4 @@
+/rename auth-refactor   # name this session so you can find it
+/clear                  # new conversation, empty context
+/resume                 # pick the old session back up later
+/usage                  # what's driving your usage (paid plans)

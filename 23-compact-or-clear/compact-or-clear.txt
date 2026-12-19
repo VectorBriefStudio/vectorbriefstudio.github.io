@@ -1,0 +1,4 @@
+Need the thread?   /compact focus on the auth fix
+                   run it before you step away, not after
+Unrelated task?    /rename auth-fix   then   /clear
+                   /resume auth-fix brings it back

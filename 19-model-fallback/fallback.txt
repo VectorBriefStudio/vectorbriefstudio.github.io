@@ -1,0 +1,9 @@
+Automatic model fallback (Claude Code, checked 2026-12-15, v2.1.347)
+
+Fable or Opus 5.5, cybersecurity flag:  re-runs on Opus 4.8
+Fable or Opus 5.5, biology flag:        re-runs on Opus 5
+After a fallback:                       the session stays on the fallback model
+Switch back:                            /model
+Ask before switching:                   /config, "Switch models when a message is flagged", "Ask each time"
+                                        (or "switchModelsOnFlag": false in settings.json)
+Find the trigger:                       claude --safe-mode  (CLAUDE.md, skills, MCP, hooks off; git status still sent)
