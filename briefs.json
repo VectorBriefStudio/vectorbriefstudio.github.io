@@ -556,13 +556,13 @@
     },
     {
       "id": "iphone-widget",
-      "n": "30",
+      "n": "14",
       "short": "iPhone widget",
       "title": "Claude can build your iPhone widget",
       "takeaway": "Ask for one in a chat, then add it to your Home Screen. Making or changing a widget counts toward your usage limits, and so does each answer it gets from Claude.",
       "verified": "2026-12-15",
       "video": "https://www.youtube.com/shorts/TZBmDcamif8",
-      "cover": "covers/30.jpg",
+      "cover": "covers/14.jpg",
       "accent": "#AF52DE",
       "snippets": [
         {
@@ -626,13 +626,13 @@
     },
     {
       "id": "headless-trust",
-      "n": "14",
+      "n": "16",
       "short": "claude -p",
       "title": "claude -p runs a repo’s hooks without asking",
       "takeaway": "A -p run never shows the trust dialog: it runs the project’s hooks and connects its .mcp.json servers. Decide what an unknown repo may run first.",
       "verified": "2026-12-17",
       "video": "https://www.youtube.com/shorts/_Eec-PdyHAA",
-      "cover": "covers/14.jpg",
+      "cover": "covers/16.jpg",
       "accent": "#1B3139",
       "snippets": [
         {
@@ -838,6 +838,49 @@
       ]
     },
     {
+      "id": "resume-fork",
+      "n": "21",
+      "short": "Fork, don't share",
+      "title": "Resume one Claude Code session in two terminals and messages can go missing",
+      "takeaway": "Two terminals resuming the same session write to one transcript, and messages from one of them can be missing later. Add --fork-session to each claude command, or run /branch inside a session.",
+      "verified": "2026-12-19",
+      "video": "https://www.youtube.com/shorts/jJNUgAEpU6A",
+      "cover": "covers/21.jpg",
+      "accent": "#5856D6",
+      "snippets": [
+        {
+          "file": "21-fork-session/commands.sh",
+          "where": "Terminal",
+          "intro": "Resume the same session in two windows as two forks:"
+        },
+        {
+          "file": "21-fork-session/in-session.txt",
+          "where": "Claude Code prompt",
+          "intro": "Already inside the session? Copy the conversation and switch into the copy (the name is optional):"
+        }
+      ],
+      "notes": [
+        "The docs: if you resume the same session in two terminals or two `claude -p` runs at the same time, both write to one transcript, and when you resume that session later, messages from one of them can be missing.",
+        "Sessions created with `/branch` or `--fork-session` get their own session IDs and appear as separate rows in the session picker. The original is unchanged on disk; return to it with `/resume <original-name>`.",
+        "`/branch` keeps your \"Allow for this session\" permission grants because the branch runs in the same process. A `--fork-session` process starts without them, so you approve again there.",
+        "If the session is a background session that is still running (agent view), `claude --resume` opens that running session instead of loading a second copy (since v2.1.285)."
+      ],
+      "docs": [
+        {
+          "label": "Manage sessions: Branch a session",
+          "url": "https://code.claude.com/docs/en/sessions#branch-a-session"
+        },
+        {
+          "label": "Manage sessions: Resume a previous session",
+          "url": "https://code.claude.com/docs/en/sessions#resume-a-previous-session"
+        },
+        {
+          "label": "Agent view",
+          "url": "https://code.claude.com/docs/en/agent-view"
+        }
+      ]
+    },
+    {
       "id": "long-session-cost",
       "n": "22",
       "short": "Long sessions",
@@ -925,49 +968,6 @@
         {
           "label": "Context window: what survives compaction",
           "url": "https://code.claude.com/docs/en/context-window#what-survives-compaction"
-        }
-      ]
-    },
-    {
-      "id": "resume-fork",
-      "n": "21",
-      "short": "Fork, don't share",
-      "title": "Resume one Claude Code session in two terminals and messages can go missing",
-      "takeaway": "Two terminals resuming the same session write to one transcript, and messages from one of them can be missing later. Add --fork-session to each claude command, or run /branch inside a session.",
-      "verified": "2026-12-19",
-      "video": "https://www.youtube.com/shorts/jJNUgAEpU6A",
-      "cover": "covers/21.jpg",
-      "accent": "#5856D6",
-      "snippets": [
-        {
-          "file": "21-fork-session/commands.sh",
-          "where": "Terminal",
-          "intro": "Resume the same session in two windows as two forks:"
-        },
-        {
-          "file": "21-fork-session/in-session.txt",
-          "where": "Claude Code prompt",
-          "intro": "Already inside the session? Copy the conversation and switch into the copy (the name is optional):"
-        }
-      ],
-      "notes": [
-        "The docs: if you resume the same session in two terminals or two `claude -p` runs at the same time, both write to one transcript, and when you resume that session later, messages from one of them can be missing.",
-        "Sessions created with `/branch` or `--fork-session` get their own session IDs and appear as separate rows in the session picker. The original is unchanged on disk; return to it with `/resume <original-name>`.",
-        "`/branch` keeps your \"Allow for this session\" permission grants because the branch runs in the same process. A `--fork-session` process starts without them, so you approve again there.",
-        "If the session is a background session that is still running (agent view), `claude --resume` opens that running session instead of loading a second copy (since v2.1.285)."
-      ],
-      "docs": [
-        {
-          "label": "Manage sessions: Branch a session",
-          "url": "https://code.claude.com/docs/en/sessions#branch-a-session"
-        },
-        {
-          "label": "Manage sessions: Resume a previous session",
-          "url": "https://code.claude.com/docs/en/sessions#resume-a-previous-session"
-        },
-        {
-          "label": "Agent view",
-          "url": "https://code.claude.com/docs/en/agent-view"
         }
       ]
     }
