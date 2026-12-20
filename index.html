@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 23</span>
+        <span class="count" aria-live="polite">1 / 24</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-compact-or-clear" aria-controls="compact-or-clear" aria-selected="true" style="--accent:#2272B4"><span class="n">23</span>Compact vs clear</button>
+      <button type="button" role="tab" id="tab-background-tokens" aria-controls="background-tokens" aria-selected="true" style="--accent:#5856D6"><span class="n">24</span>Idle tokens</button>
+      <button type="button" role="tab" id="tab-compact-or-clear" aria-controls="compact-or-clear" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">23</span>Compact vs clear</button>
       <button type="button" role="tab" id="tab-long-session-cost" aria-controls="long-session-cost" aria-selected="false" tabindex="-1" style="--accent:#76B900"><span class="n">22</span>Long sessions</button>
       <button type="button" role="tab" id="tab-resume-fork" aria-controls="resume-fork" aria-selected="false" tabindex="-1" style="--accent:#5856D6"><span class="n">21</span>Fork, don't share</button>
       <button type="button" role="tab" id="tab-claude-md-imports" aria-controls="claude-md-imports" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">20</span>Imports</button>
@@ -150,8 +151,24 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="background-tokens" role="tabpanel" aria-labelledby="tab-background-tokens" aria-roledescription="slide" style="--accent:#5856D6">
+        <a class="poster" href="https://www.youtube.com/shorts/dl4l78_BsmE" aria-label="Watch brief 24 on YouTube"><img src="covers/24.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 24</p><h3>Claude Code uses your tokens while you're away</h3></div>
+        <p class="take">Session recap, idle compaction, prompt suggestions, scheduled tasks and background check-ins can all send requests while you are idle. Each has an off switch.</p>
+        <div class="body"><p class="lead-in">Turn off recap, idle compaction and prompt suggestions:</p><div class="snip"><div class="snip-head"><span class="path">~/.claude/settings.json</span><button class="copy" type="button" data-target="s-background-tokens-0">Copy</button></div><pre id="s-background-tokens-0"><code>{
+  &quot;awaySummaryEnabled&quot;: false,
+  &quot;idleCompaction&quot;: false,
+  &quot;promptSuggestionEnabled&quot;: false
+}</code></pre></div><p class="lead-in">What runs while you are away:</p><div class="snip"><div class="snip-head"><span class="path">every background request and its off switch</span><button class="copy" type="button" data-target="s-background-tokens-1">Copy</button></div><pre id="s-background-tokens-1"><code>What can send requests while your session is idle, and its off switch:
+
+prompt suggestion    &quot;promptSuggestionEnabled&quot;: false   (or /config: Prompt suggestions)
+session recap        &quot;awaySummaryEnabled&quot;: false        (or /config: Session recap)
+idle compaction      &quot;idleCompaction&quot;: false            (or /config: Idle compaction)
+scheduled tasks      export CLAUDE_CODE_DISABLE_CRON=1  (or ask Claude to cancel the loop)
+background check-in  stop the command from /tasks</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>Session recap generates once at least three minutes have passed since the last completed turn and the terminal is unfocused, in sessions with at least three turns. It never appears twice in a row.</li><li>Idle compaction needs the one-hour prompt cache, a context of at least 200,000 tokens (change it with CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS) and about an hour since the last request. Your next message then sends a summary instead of the whole conversation, so keep it if you return to long sessions. The /config row needs v2.1.302+.</li><li>Prompt suggestion requests reuse the prompt cache, so they are mostly cache reads plus a few output tokens. Claude Code skips them when the cache is cold or you are near your usage limit.</li><li>A session-scoped scheduled task fires on its interval even while the session is idle, sending your full context each time. CLAUDE_CODE_DISABLE_CRON=1 stops the scheduler; a fixed-interval /loop also stops when you ask Claude to cancel it.</li><li>On some accounts Claude checks on a background command that stops producing output while you are away. Each check-in sends the full context. Stop the command from /tasks.</li><li>Goal check-ins and cross-session messages can also start idle turns; see the costs page.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-15: <a href="https://code.claude.com/docs/en/costs#background-token-usage">Costs: background token usage</a> · <a href="https://code.claude.com/docs/en/settings-reference#idlecompaction">Settings reference: idleCompaction</a> · <a href="https://code.claude.com/docs/en/interactive-mode#session-recap">Interactive mode: session recap</a> · <a href="https://code.claude.com/docs/en/scheduled-tasks">Scheduled tasks</a></p></div>
+      </article>
       <article class="slide" id="compact-or-clear" role="tabpanel" aria-labelledby="tab-compact-or-clear" aria-roledescription="slide" style="--accent:#2272B4">
-        <a class="poster" href="https://www.youtube.com/shorts/MrJpTp7BB7M" aria-label="Watch brief 23 on YouTube"><img src="covers/23.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/MrJpTp7BB7M" aria-label="Watch brief 23 on YouTube"><img src="covers/23.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 23</p><h3>Claude Code's /compact costs you. /clear doesn't.</h3></div>
         <p class="take">/compact sends your whole history in a summary request and costs the most after the cache expires. /clear costs nothing but starts empty. Compact before you step away.</p>
         <div class="body"><p class="lead-in">Pick by whether you still need the thread:</p><div class="snip"><div class="snip-head"><span class="path">at the Claude Code prompt</span><button class="copy" type="button" data-target="s-compact-or-clear-0">Copy</button></div><pre id="s-compact-or-clear-0"><code>Need the thread?   /compact focus on the auth fix

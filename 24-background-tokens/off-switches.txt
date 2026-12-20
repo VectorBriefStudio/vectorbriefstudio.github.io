@@ -1,0 +1,7 @@
+What can send requests while your session is idle, and its off switch:
+
+prompt suggestion    "promptSuggestionEnabled": false   (or /config: Prompt suggestions)
+session recap        "awaySummaryEnabled": false        (or /config: Session recap)
+idle compaction      "idleCompaction": false            (or /config: Idle compaction)
+scheduled tasks      export CLAUDE_CODE_DISABLE_CRON=1  (or ask Claude to cancel the loop)
+background check-in  stop the command from /tasks

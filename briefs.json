@@ -970,6 +970,55 @@
           "url": "https://code.claude.com/docs/en/context-window#what-survives-compaction"
         }
       ]
+    },
+    {
+      "id": "background-tokens",
+      "n": "24",
+      "short": "Idle tokens",
+      "title": "Claude Code uses your tokens while you're away",
+      "takeaway": "Session recap, idle compaction, prompt suggestions, scheduled tasks and background check-ins can all send requests while you are idle. Each has an off switch.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/dl4l78_BsmE",
+      "cover": "covers/24.jpg",
+      "accent": "#5856D6",
+      "snippets": [
+        {
+          "file": "24-background-tokens/settings.json",
+          "where": "~/.claude/settings.json",
+          "intro": "Turn off recap, idle compaction and prompt suggestions:"
+        },
+        {
+          "file": "24-background-tokens/off-switches.txt",
+          "where": "every background request and its off switch",
+          "intro": "What runs while you are away:"
+        }
+      ],
+      "notes": [
+        "Session recap generates once at least three minutes have passed since the last completed turn and the terminal is unfocused, in sessions with at least three turns. It never appears twice in a row.",
+        "Idle compaction needs the one-hour prompt cache, a context of at least 200,000 tokens (change it with CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS) and about an hour since the last request. Your next message then sends a summary instead of the whole conversation, so keep it if you return to long sessions. The /config row needs v2.1.302+.",
+        "Prompt suggestion requests reuse the prompt cache, so they are mostly cache reads plus a few output tokens. Claude Code skips them when the cache is cold or you are near your usage limit.",
+        "A session-scoped scheduled task fires on its interval even while the session is idle, sending your full context each time. CLAUDE_CODE_DISABLE_CRON=1 stops the scheduler; a fixed-interval /loop also stops when you ask Claude to cancel it.",
+        "On some accounts Claude checks on a background command that stops producing output while you are away. Each check-in sends the full context. Stop the command from /tasks.",
+        "Goal check-ins and cross-session messages can also start idle turns; see the costs page."
+      ],
+      "docs": [
+        {
+          "label": "Costs: background token usage",
+          "url": "https://code.claude.com/docs/en/costs#background-token-usage"
+        },
+        {
+          "label": "Settings reference: idleCompaction",
+          "url": "https://code.claude.com/docs/en/settings-reference#idlecompaction"
+        },
+        {
+          "label": "Interactive mode: session recap",
+          "url": "https://code.claude.com/docs/en/interactive-mode#session-recap"
+        },
+        {
+          "label": "Scheduled tasks",
+          "url": "https://code.claude.com/docs/en/scheduled-tasks"
+        }
+      ]
     }
   ]
 }
