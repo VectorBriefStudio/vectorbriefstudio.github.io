@@ -1019,6 +1019,40 @@
           "url": "https://code.claude.com/docs/en/scheduled-tasks"
         }
       ]
+    },
+    {
+      "id": "remember-this",
+      "n": "25",
+      "short": "Memory",
+      "title": "Your “remember this” never reaches CLAUDE.md",
+      "takeaway": "Asking Claude to remember something writes to auto memory, not CLAUDE.md. Put team rules in CLAUDE.md yourself.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/qCHomduUYj4",
+      "cover": "covers/25.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "25-remember-this/memory-routing.txt",
+          "where": "what you say, where it lands",
+          "intro": "Where each request actually goes:"
+        }
+      ],
+      "notes": [
+        "Auto memory lives in `~/.claude/projects/<project>/memory/`: a `MEMORY.md` index (one line per memory) plus one topic file per memory. Set `autoMemoryDirectory` to move it.",
+        "Only the first 200 lines or 25KB of `MEMORY.md`, whichever comes first, load at session start. Topic files load on demand. If a write leaves the index over a limit, Claude Code tells Claude to rewrite it (v2.1.210+).",
+        "Auto memory is machine-local: it isn’t shared across machines or cloud environments. The project `CLAUDE.md` is shared with your team through source control.",
+        "Auto memory is on by default in local sessions. Turn it off with the toggle in `/memory`, `\"autoMemoryEnabled\": false`, or `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`."
+      ],
+      "docs": [
+        {
+          "label": "Memory: CLAUDE.md vs auto memory",
+          "url": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "label": "Errors: memory index over its read limit",
+          "url": "https://code.claude.com/docs/en/errors"
+        }
+      ]
     }
   ]
 }

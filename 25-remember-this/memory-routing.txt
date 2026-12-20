@@ -1,0 +1,3 @@
+"remember: always use pnpm"  →  auto memory (this machine only)
+"add this to CLAUDE.md"      →  CLAUDE.md (rules you choose)
+/memory                      →  open either one and edit it yourself

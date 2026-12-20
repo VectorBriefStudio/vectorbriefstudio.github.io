@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 24</span>
+        <span class="count" aria-live="polite">1 / 25</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-background-tokens" aria-controls="background-tokens" aria-selected="true" style="--accent:#5856D6"><span class="n">24</span>Idle tokens</button>
+      <button type="button" role="tab" id="tab-remember-this" aria-controls="remember-this" aria-selected="true" style="--accent:#2272B4"><span class="n">25</span>Memory</button>
+      <button type="button" role="tab" id="tab-background-tokens" aria-controls="background-tokens" aria-selected="false" tabindex="-1" style="--accent:#5856D6"><span class="n">24</span>Idle tokens</button>
       <button type="button" role="tab" id="tab-compact-or-clear" aria-controls="compact-or-clear" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">23</span>Compact vs clear</button>
       <button type="button" role="tab" id="tab-long-session-cost" aria-controls="long-session-cost" aria-selected="false" tabindex="-1" style="--accent:#76B900"><span class="n">22</span>Long sessions</button>
       <button type="button" role="tab" id="tab-resume-fork" aria-controls="resume-fork" aria-selected="false" tabindex="-1" style="--accent:#5856D6"><span class="n">21</span>Fork, don't share</button>
@@ -151,8 +152,16 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="remember-this" role="tabpanel" aria-labelledby="tab-remember-this" aria-roledescription="slide" style="--accent:#2272B4">
+        <a class="poster" href="https://www.youtube.com/shorts/qCHomduUYj4" aria-label="Watch brief 25 on YouTube"><img src="covers/25.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 25</p><h3>Your “remember this” never reaches CLAUDE.md</h3></div>
+        <p class="take">Asking Claude to remember something writes to auto memory, not CLAUDE.md. Put team rules in CLAUDE.md yourself.</p>
+        <div class="body"><p class="lead-in">Where each request actually goes:</p><div class="snip"><div class="snip-head"><span class="path">what you say, where it lands</span><button class="copy" type="button" data-target="s-remember-this-0">Copy</button></div><pre id="s-remember-this-0"><code>&quot;remember: always use pnpm&quot;  →  auto memory (this machine only)
+&quot;add this to CLAUDE.md&quot;      →  CLAUDE.md (rules you choose)
+/memory                      →  open either one and edit it yourself</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>Auto memory lives in <code>~/.claude/projects/&lt;project&gt;/memory/</code>: a <code>MEMORY.md</code> index (one line per memory) plus one topic file per memory. Set <code>autoMemoryDirectory</code> to move it.</li><li>Only the first 200 lines or 25KB of <code>MEMORY.md</code>, whichever comes first, load at session start. Topic files load on demand. If a write leaves the index over a limit, Claude Code tells Claude to rewrite it (v2.1.210+).</li><li>Auto memory is machine-local: it isn’t shared across machines or cloud environments. The project <code>CLAUDE.md</code> is shared with your team through source control.</li><li>Auto memory is on by default in local sessions. Turn it off with the toggle in <code>/memory</code>, <code>&quot;autoMemoryEnabled&quot;: false</code>, or <code>CLAUDE_CODE_DISABLE_AUTO_MEMORY=1</code>.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-15: <a href="https://code.claude.com/docs/en/memory">Memory: CLAUDE.md vs auto memory</a> · <a href="https://code.claude.com/docs/en/errors">Errors: memory index over its read limit</a></p></div>
+      </article>
       <article class="slide" id="background-tokens" role="tabpanel" aria-labelledby="tab-background-tokens" aria-roledescription="slide" style="--accent:#5856D6">
-        <a class="poster" href="https://www.youtube.com/shorts/dl4l78_BsmE" aria-label="Watch brief 24 on YouTube"><img src="covers/24.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/dl4l78_BsmE" aria-label="Watch brief 24 on YouTube"><img src="covers/24.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 24</p><h3>Claude Code uses your tokens while you're away</h3></div>
         <p class="take">Session recap, idle compaction, prompt suggestions, scheduled tasks and background check-ins can all send requests while you are idle. Each has an off switch.</p>
         <div class="body"><p class="lead-in">Turn off recap, idle compaction and prompt suggestions:</p><div class="snip"><div class="snip-head"><span class="path">~/.claude/settings.json</span><button class="copy" type="button" data-target="s-background-tokens-0">Copy</button></div><pre id="s-background-tokens-0"><code>{
