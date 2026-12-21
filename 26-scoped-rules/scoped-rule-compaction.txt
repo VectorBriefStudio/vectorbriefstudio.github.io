@@ -1,0 +1,10 @@
+.claude/rules/api.md  (scoped: summarized away at compaction)
+---
+paths:
+  - "src/api/**"
+---
+Use ApiError for every error.
+
+Must it survive compaction? Pick one:
+  1. delete the paths: block (the rule then loads every session)
+  2. move the line into ./CLAUDE.md (reloaded from disk)

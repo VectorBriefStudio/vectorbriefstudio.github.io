@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 25</span>
+        <span class="count" aria-live="polite">1 / 26</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-remember-this" aria-controls="remember-this" aria-selected="true" style="--accent:#2272B4"><span class="n">25</span>Memory</button>
+      <button type="button" role="tab" id="tab-scoped-rules-compaction" aria-controls="scoped-rules-compaction" aria-selected="true" style="--accent:#AF52DE"><span class="n">26</span>Scoped rules</button>
+      <button type="button" role="tab" id="tab-remember-this" aria-controls="remember-this" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">25</span>Memory</button>
       <button type="button" role="tab" id="tab-background-tokens" aria-controls="background-tokens" aria-selected="false" tabindex="-1" style="--accent:#5856D6"><span class="n">24</span>Idle tokens</button>
       <button type="button" role="tab" id="tab-compact-or-clear" aria-controls="compact-or-clear" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">23</span>Compact vs clear</button>
       <button type="button" role="tab" id="tab-long-session-cost" aria-controls="long-session-cost" aria-selected="false" tabindex="-1" style="--accent:#76B900"><span class="n">22</span>Long sessions</button>
@@ -152,8 +153,23 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="scoped-rules-compaction" role="tabpanel" aria-labelledby="tab-scoped-rules-compaction" aria-roledescription="slide" style="--accent:#AF52DE">
+        <a class="poster" href="https://www.youtube.com/shorts/6naT5DE-zCU" aria-label="Watch brief 26 on YouTube"><img src="covers/26.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 26</p><h3>Your scoped rules vanish when Claude Code compacts</h3></div>
+        <p class="take">Rules with paths: load into message history, so compaction summarizes them away until Claude touches a matching file again. Drop paths: or move the rule into the root CLAUDE.md if it must persist.</p>
+        <div class="body"><p class="lead-in">A scoped rule, and the two ways to keep it after compaction:</p><div class="snip"><div class="snip-head"><span class="path">.claude/rules/api.md</span><button class="copy" type="button" data-target="s-scoped-rules-compaction-0">Copy</button></div><pre id="s-scoped-rules-compaction-0"><code>.claude/rules/api.md  (scoped: summarized away at compaction)
+---
+paths:
+  - &quot;src/api/**&quot;
+---
+Use ApiError for every error.
+
+Must it survive compaction? Pick one:
+  1. delete the paths: block (the rule then loads every session)
+  2. move the line into ./CLAUDE.md (reloaded from disk)</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>A path-scoped rule loads when Claude uses Read, Write or Edit on a matching file, or views one with a single-file Bash read such as <code>cat</code> or <code>head</code>.</li><li>After compaction: the system prompt and output style still apply; the project-root CLAUDE.md, unscoped rules and auto memory reload from disk; rules with <code>paths:</code> and nested CLAUDE.md files reload on demand.</li><li>Unscoped rules load at launch with the same priority as <code>.claude/CLAUDE.md</code>, so they cost context every session. Keep only must-follow rules unscoped.</li><li>SessionStart hooks that match the <code>compact</code> source run after compaction and add their output to the compacted context.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-15: <a href="https://code.claude.com/docs/en/context-window#what-survives-compaction">Context window: what survives compaction</a> · <a href="https://code.claude.com/docs/en/memory#path-specific-rules">Memory: path-specific rules</a> · <a href="https://code.claude.com/docs/en/memory#instructions-seem-lost-after-compact">Memory: instructions seem lost after /compact</a></p></div>
+      </article>
       <article class="slide" id="remember-this" role="tabpanel" aria-labelledby="tab-remember-this" aria-roledescription="slide" style="--accent:#2272B4">
-        <a class="poster" href="https://www.youtube.com/shorts/qCHomduUYj4" aria-label="Watch brief 25 on YouTube"><img src="covers/25.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/qCHomduUYj4" aria-label="Watch brief 25 on YouTube"><img src="covers/25.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 25</p><h3>Your “remember this” never reaches CLAUDE.md</h3></div>
         <p class="take">Asking Claude to remember something writes to auto memory, not CLAUDE.md. Put team rules in CLAUDE.md yourself.</p>
         <div class="body"><p class="lead-in">Where each request actually goes:</p><div class="snip"><div class="snip-head"><span class="path">what you say, where it lands</span><button class="copy" type="button" data-target="s-remember-this-0">Copy</button></div><pre id="s-remember-this-0"><code>&quot;remember: always use pnpm&quot;  →  auto memory (this machine only)

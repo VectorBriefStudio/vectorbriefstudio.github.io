@@ -1053,6 +1053,44 @@
           "url": "https://code.claude.com/docs/en/errors"
         }
       ]
+    },
+    {
+      "id": "scoped-rules-compaction",
+      "n": "26",
+      "short": "Scoped rules",
+      "title": "Your scoped rules vanish when Claude Code compacts",
+      "takeaway": "Rules with paths: load into message history, so compaction summarizes them away until Claude touches a matching file again. Drop paths: or move the rule into the root CLAUDE.md if it must persist.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/6naT5DE-zCU",
+      "cover": "covers/26.jpg",
+      "accent": "#AF52DE",
+      "snippets": [
+        {
+          "file": "26-scoped-rules/scoped-rule-compaction.txt",
+          "where": ".claude/rules/api.md",
+          "intro": "A scoped rule, and the two ways to keep it after compaction:"
+        }
+      ],
+      "notes": [
+        "A path-scoped rule loads when Claude uses Read, Write or Edit on a matching file, or views one with a single-file Bash read such as `cat` or `head`.",
+        "After compaction: the system prompt and output style still apply; the project-root CLAUDE.md, unscoped rules and auto memory reload from disk; rules with `paths:` and nested CLAUDE.md files reload on demand.",
+        "Unscoped rules load at launch with the same priority as `.claude/CLAUDE.md`, so they cost context every session. Keep only must-follow rules unscoped.",
+        "SessionStart hooks that match the `compact` source run after compaction and add their output to the compacted context."
+      ],
+      "docs": [
+        {
+          "label": "Context window: what survives compaction",
+          "url": "https://code.claude.com/docs/en/context-window#what-survives-compaction"
+        },
+        {
+          "label": "Memory: path-specific rules",
+          "url": "https://code.claude.com/docs/en/memory#path-specific-rules"
+        },
+        {
+          "label": "Memory: instructions seem lost after /compact",
+          "url": "https://code.claude.com/docs/en/memory#instructions-seem-lost-after-compact"
+        }
+      ]
     }
   ]
 }
