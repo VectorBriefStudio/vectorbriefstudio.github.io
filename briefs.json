@@ -1091,6 +1091,41 @@
           "url": "https://code.claude.com/docs/en/memory#instructions-seem-lost-after-compact"
         }
       ]
+    },
+    {
+      "id": "rule-yaml-typo",
+      "n": "27",
+      "short": "Rule YAML",
+      "title": "One unquoted * makes a Claude Code rule load every session",
+      "takeaway": "Quote every glob in a rule’s paths header. If the YAML doesn’t parse, Claude Code loads the rule as if it had no paths.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/bJRogZRIOzc",
+      "cover": "covers/27.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "27-rule-frontmatter/testing.md",
+          "where": ".claude/rules/testing.md",
+          "intro": "A path-scoped rule with its glob quoted:"
+        }
+      ],
+      "notes": [
+        "If the YAML between the `---` markers doesn’t parse, Claude Code ignores the frontmatter and loads the rule as if it had no `paths`. Rules without `paths` load at launch with the same priority as `.claude/CLAUDE.md`.",
+        "A value that starts with `*` is a YAML alias, so `- **/*.test.ts` without quotes breaks the header. On Claude Code v2.1.347, `claude --debug` logged “YAML Parse error: Unresolved alias” for that file.",
+        "A quote that never closes breaks it too (“YAML Parse error: Unexpected EOF” in the same test).",
+        "`paths` is the only field Claude Code reads from a rule; any other field is ignored without an error. It accepts a YAML list or a comma-separated string.",
+        "To match a literal `[` in a file name, escape it inside single quotes, as in `'photos \\[2024/**'`."
+      ],
+      "docs": [
+        {
+          "label": "Memory: rule frontmatter reference",
+          "url": "https://code.claude.com/docs/en/memory#rule-frontmatter-reference"
+        },
+        {
+          "label": "Memory: path-specific rules",
+          "url": "https://code.claude.com/docs/en/memory#path-specific-rules"
+        }
+      ]
     }
   ]
 }

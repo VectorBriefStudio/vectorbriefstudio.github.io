@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 26</span>
+        <span class="count" aria-live="polite">1 / 27</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-scoped-rules-compaction" aria-controls="scoped-rules-compaction" aria-selected="true" style="--accent:#AF52DE"><span class="n">26</span>Scoped rules</button>
+      <button type="button" role="tab" id="tab-rule-yaml-typo" aria-controls="rule-yaml-typo" aria-selected="true" style="--accent:#2272B4"><span class="n">27</span>Rule YAML</button>
+      <button type="button" role="tab" id="tab-scoped-rules-compaction" aria-controls="scoped-rules-compaction" aria-selected="false" tabindex="-1" style="--accent:#AF52DE"><span class="n">26</span>Scoped rules</button>
       <button type="button" role="tab" id="tab-remember-this" aria-controls="remember-this" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">25</span>Memory</button>
       <button type="button" role="tab" id="tab-background-tokens" aria-controls="background-tokens" aria-selected="false" tabindex="-1" style="--accent:#5856D6"><span class="n">24</span>Idle tokens</button>
       <button type="button" role="tab" id="tab-compact-or-clear" aria-controls="compact-or-clear" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">23</span>Compact vs clear</button>
@@ -153,8 +154,21 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="rule-yaml-typo" role="tabpanel" aria-labelledby="tab-rule-yaml-typo" aria-roledescription="slide" style="--accent:#2272B4">
+        <a class="poster" href="https://www.youtube.com/shorts/bJRogZRIOzc" aria-label="Watch brief 27 on YouTube"><img src="covers/27.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 27</p><h3>One unquoted * makes a Claude Code rule load every session</h3></div>
+        <p class="take">Quote every glob in a rule’s paths header. If the YAML doesn’t parse, Claude Code loads the rule as if it had no paths.</p>
+        <div class="body"><p class="lead-in">A path-scoped rule with its glob quoted:</p><div class="snip"><div class="snip-head"><span class="path">.claude/rules/testing.md</span><button class="copy" type="button" data-target="s-rule-yaml-typo-0">Copy</button></div><pre id="s-rule-yaml-typo-0"><code>---
+paths:
+  - &quot;**/*.test.ts&quot;
+---
+
+# Testing rules
+
+- Mock the network in tests.</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>If the YAML between the <code>---</code> markers doesn’t parse, Claude Code ignores the frontmatter and loads the rule as if it had no <code>paths</code>. Rules without <code>paths</code> load at launch with the same priority as <code>.claude/CLAUDE.md</code>.</li><li>A value that starts with <code>*</code> is a YAML alias, so <code>- **/*.test.ts</code> without quotes breaks the header. On Claude Code v2.1.347, <code>claude --debug</code> logged “YAML Parse error: Unresolved alias” for that file.</li><li>A quote that never closes breaks it too (“YAML Parse error: Unexpected EOF” in the same test).</li><li><code>paths</code> is the only field Claude Code reads from a rule; any other field is ignored without an error. It accepts a YAML list or a comma-separated string.</li><li>To match a literal <code>[</code> in a file name, escape it inside single quotes, as in <code>'photos \[2024/**'</code>.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-15: <a href="https://code.claude.com/docs/en/memory#rule-frontmatter-reference">Memory: rule frontmatter reference</a> · <a href="https://code.claude.com/docs/en/memory#path-specific-rules">Memory: path-specific rules</a></p></div>
+      </article>
       <article class="slide" id="scoped-rules-compaction" role="tabpanel" aria-labelledby="tab-scoped-rules-compaction" aria-roledescription="slide" style="--accent:#AF52DE">
-        <a class="poster" href="https://www.youtube.com/shorts/6naT5DE-zCU" aria-label="Watch brief 26 on YouTube"><img src="covers/26.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/6naT5DE-zCU" aria-label="Watch brief 26 on YouTube"><img src="covers/26.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 26</p><h3>Your scoped rules vanish when Claude Code compacts</h3></div>
         <p class="take">Rules with paths: load into message history, so compaction summarizes them away until Claude touches a matching file again. Drop paths: or move the rule into the root CLAUDE.md if it must persist.</p>
         <div class="body"><p class="lead-in">A scoped rule, and the two ways to keep it after compaction:</p><div class="snip"><div class="snip-head"><span class="path">.claude/rules/api.md</span><button class="copy" type="button" data-target="s-scoped-rules-compaction-0">Copy</button></div><pre id="s-scoped-rules-compaction-0"><code>.claude/rules/api.md  (scoped: summarized away at compaction)
