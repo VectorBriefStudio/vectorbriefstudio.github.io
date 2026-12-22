@@ -1169,6 +1169,39 @@
           "url": "https://code.claude.com/docs/en/memory#import-additional-files"
         }
       ]
+    },
+    {
+      "id": "stop-hook-block-cap",
+      "n": "29",
+      "short": "Stop hook cap",
+      "title": "Your Claude Code Stop hook gets overridden after 8 blocks",
+      "takeaway": "Claude Code overrides a Stop hook after eight blocks in a row with no tool call in between. Read stop_hook_active and exit early when it’s true, or raise the cap with CLAUDE_CODE_STOP_HOOK_BLOCK_CAP.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/4KULJnynuQk",
+      "cover": "covers/29.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "31-stop-hook/stop-hook.sh",
+          "where": "your Stop hook script (needs jq)",
+          "intro": "The check from the hooks guide. Put your own check where the last line is:"
+        }
+      ],
+      "notes": [
+        "The count resets each time Claude calls a tool.",
+        "Claude Code’s own warning says 9 consecutive times, because it also counts the block it overrides. Eight blocks hold.",
+        "The default cap is 8. Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to a higher number if your hook really needs more rounds."
+      ],
+      "docs": [
+        {
+          "label": "Hooks guide: Stop hook hits the block cap",
+          "url": "https://code.claude.com/docs/en/hooks-guide#stop-hook-hits-the-block-cap"
+        },
+        {
+          "label": "Environment variables",
+          "url": "https://code.claude.com/docs/en/env-vars"
+        }
+      ]
     }
   ]
 }

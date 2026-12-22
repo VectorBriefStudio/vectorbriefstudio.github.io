@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 28</span>
+        <span class="count" aria-live="polite">1 / 29</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-config-dir-global-claude-md" aria-controls="config-dir-global-claude-md" aria-selected="true" style="--accent:#76B900"><span class="n">28</span>Config dir</button>
+      <button type="button" role="tab" id="tab-stop-hook-block-cap" aria-controls="stop-hook-block-cap" aria-selected="true" style="--accent:#2272B4"><span class="n">29</span>Stop hook cap</button>
+      <button type="button" role="tab" id="tab-config-dir-global-claude-md" aria-controls="config-dir-global-claude-md" aria-selected="false" tabindex="-1" style="--accent:#76B900"><span class="n">28</span>Config dir</button>
       <button type="button" role="tab" id="tab-rule-yaml-typo" aria-controls="rule-yaml-typo" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">27</span>Rule YAML</button>
       <button type="button" role="tab" id="tab-scoped-rules-compaction" aria-controls="scoped-rules-compaction" aria-selected="false" tabindex="-1" style="--accent:#AF52DE"><span class="n">26</span>Scoped rules</button>
       <button type="button" role="tab" id="tab-remember-this" aria-controls="remember-this" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">25</span>Memory</button>
@@ -155,8 +156,19 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="stop-hook-block-cap" role="tabpanel" aria-labelledby="tab-stop-hook-block-cap" aria-roledescription="slide" style="--accent:#2272B4">
+        <a class="poster" href="https://www.youtube.com/shorts/4KULJnynuQk" aria-label="Watch brief 29 on YouTube"><img src="covers/29.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 29</p><h3>Your Claude Code Stop hook gets overridden after 8 blocks</h3></div>
+        <p class="take">Claude Code overrides a Stop hook after eight blocks in a row with no tool call in between. Read stop_hook_active and exit early when it’s true, or raise the cap with CLAUDE_CODE_STOP_HOOK_BLOCK_CAP.</p>
+        <div class="body"><p class="lead-in">The check from the hooks guide. Put your own check where the last line is:</p><div class="snip"><div class="snip-head"><span class="path">your Stop hook script (needs jq)</span><button class="copy" type="button" data-target="s-stop-hook-block-cap-0">Copy</button></div><pre id="s-stop-hook-block-cap-0"><code>#!/bin/bash
+INPUT=$(cat)
+if [ &quot;$(echo &quot;$INPUT&quot; | jq -r '.stop_hook_active')&quot; = &quot;true&quot; ]; then
+  exit 0  # Allow Claude to stop
+fi
+# ... rest of your hook logic</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>The count resets each time Claude calls a tool.</li><li>Claude Code’s own warning says 9 consecutive times, because it also counts the block it overrides. Eight blocks hold.</li><li>The default cap is 8. Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to a higher number if your hook really needs more rounds.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-15: <a href="https://code.claude.com/docs/en/hooks-guide#stop-hook-hits-the-block-cap">Hooks guide: Stop hook hits the block cap</a> · <a href="https://code.claude.com/docs/en/env-vars">Environment variables</a></p></div>
+      </article>
       <article class="slide" id="config-dir-global-claude-md" role="tabpanel" aria-labelledby="tab-config-dir-global-claude-md" aria-roledescription="slide" style="--accent:#76B900">
-        <a class="poster" href="https://www.youtube.com/shorts/3pYZVgQvcW4" aria-label="Watch brief 28 on YouTube"><img src="covers/28.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/3pYZVgQvcW4" aria-label="Watch brief 28 on YouTube"><img src="covers/28.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 28</p><h3>Set CLAUDE_CONFIG_DIR? Your global CLAUDE.md is gone</h3></div>
         <p class="take">Since v2.1.347, setting CLAUDE_CONFIG_DIR stops ~/.claude instructions loading. Import @~/.claude/CLAUDE.md in the config folder’s CLAUDE.md and link its rules to ~/.claude/rules.</p>
         <div class="body"><p class="lead-in">One import line brings your global CLAUDE.md back:</p><div class="snip"><div class="snip-head"><span class="path">$CLAUDE_CONFIG_DIR/CLAUDE.md (e.g. ~/.claude-work/CLAUDE.md)</span><button class="copy" type="button" data-target="s-config-dir-global-claude-md-0">Copy</button></div><pre id="s-config-dir-global-claude-md-0"><code># Personal instructions for this config folder (e.g. ~/.claude-work/CLAUDE.md)
