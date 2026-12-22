@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 27</span>
+        <span class="count" aria-live="polite">1 / 28</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-rule-yaml-typo" aria-controls="rule-yaml-typo" aria-selected="true" style="--accent:#2272B4"><span class="n">27</span>Rule YAML</button>
+      <button type="button" role="tab" id="tab-config-dir-global-claude-md" aria-controls="config-dir-global-claude-md" aria-selected="true" style="--accent:#76B900"><span class="n">28</span>Config dir</button>
+      <button type="button" role="tab" id="tab-rule-yaml-typo" aria-controls="rule-yaml-typo" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">27</span>Rule YAML</button>
       <button type="button" role="tab" id="tab-scoped-rules-compaction" aria-controls="scoped-rules-compaction" aria-selected="false" tabindex="-1" style="--accent:#AF52DE"><span class="n">26</span>Scoped rules</button>
       <button type="button" role="tab" id="tab-remember-this" aria-controls="remember-this" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">25</span>Memory</button>
       <button type="button" role="tab" id="tab-background-tokens" aria-controls="background-tokens" aria-selected="false" tabindex="-1" style="--accent:#5856D6"><span class="n">24</span>Idle tokens</button>
@@ -154,8 +155,22 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="config-dir-global-claude-md" role="tabpanel" aria-labelledby="tab-config-dir-global-claude-md" aria-roledescription="slide" style="--accent:#76B900">
+        <a class="poster" href="https://www.youtube.com/shorts/3pYZVgQvcW4" aria-label="Watch brief 28 on YouTube"><img src="covers/28.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 28</p><h3>Set CLAUDE_CONFIG_DIR? Your global CLAUDE.md is gone</h3></div>
+        <p class="take">Since v2.1.347, setting CLAUDE_CONFIG_DIR stops ~/.claude instructions loading. Import @~/.claude/CLAUDE.md in the config folder’s CLAUDE.md and link its rules to ~/.claude/rules.</p>
+        <div class="body"><p class="lead-in">One import line brings your global CLAUDE.md back:</p><div class="snip"><div class="snip-head"><span class="path">$CLAUDE_CONFIG_DIR/CLAUDE.md (e.g. ~/.claude-work/CLAUDE.md)</span><button class="copy" type="button" data-target="s-config-dir-global-claude-md-0">Copy</button></div><pre id="s-config-dir-global-claude-md-0"><code># Personal instructions for this config folder (e.g. ~/.claude-work/CLAUDE.md)
+# Since Claude Code v2.1.347, ~/.claude instructions stop loading when CLAUDE_CONFIG_DIR is set.
+# This import brings your global CLAUDE.md back:
+@~/.claude/CLAUDE.md</code></pre></div><p class="lead-in">Link the config folder’s rules to your home rules:</p><div class="snip"><div class="snip-head"><span class="path">run once in a terminal</span><button class="copy" type="button" data-target="s-config-dir-global-claude-md-1">Copy</button></div><pre id="s-config-dir-global-claude-md-1"><code>#!/usr/bin/env sh
+# Point the config folder's rules at your home rules (changelog v2.1.347).
+# Set CONFIG to your CLAUDE_CONFIG_DIR. If CONFIG/rules already exists as a folder,
+# move its files into ~/.claude/rules first: otherwise ln puts the link inside it.
+CONFIG=&quot;${CLAUDE_CONFIG_DIR:-$HOME/.claude-work}&quot;
+ln -s &quot;$HOME/.claude/rules&quot; &quot;$CONFIG/rules&quot;</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>The v2.1.347 changelog lists this as a breaking change: “when it’s set, ~/.claude instructions stop loading.” Up to v2.1.346 they still loaded.</li><li>The memory page still lists ~/.claude/CLAUDE.md as the user-instructions location and doesn’t mention CLAUDE_CONFIG_DIR yet; the changelog is the source for this change.</li><li>CLAUDE_CONFIG_DIR moves settings, session history and plugins to the new folder. Set it in your shell, user settings or managed settings; project and local settings ignore it.</li><li>If the config folder already has a rules folder, move its files into ~/.claude/rules before linking, or <code>ln -s</code> creates the link inside it.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-15: <a href="https://code.claude.com/docs/en/changelog">Changelog: v2.1.347</a> · <a href="https://code.claude.com/docs/en/env-vars">Environment variables: CLAUDE_CONFIG_DIR</a> · <a href="https://code.claude.com/docs/en/memory#import-additional-files">Memory: import additional files</a></p></div>
+      </article>
       <article class="slide" id="rule-yaml-typo" role="tabpanel" aria-labelledby="tab-rule-yaml-typo" aria-roledescription="slide" style="--accent:#2272B4">
-        <a class="poster" href="https://www.youtube.com/shorts/bJRogZRIOzc" aria-label="Watch brief 27 on YouTube"><img src="covers/27.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/bJRogZRIOzc" aria-label="Watch brief 27 on YouTube"><img src="covers/27.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 27</p><h3>One unquoted * makes a Claude Code rule load every session</h3></div>
         <p class="take">Quote every glob in a rule’s paths header. If the YAML doesn’t parse, Claude Code loads the rule as if it had no paths.</p>
         <div class="body"><p class="lead-in">A path-scoped rule with its glob quoted:</p><div class="snip"><div class="snip-head"><span class="path">.claude/rules/testing.md</span><button class="copy" type="button" data-target="s-rule-yaml-typo-0">Copy</button></div><pre id="s-rule-yaml-typo-0"><code>---

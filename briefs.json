@@ -1126,6 +1126,49 @@
           "url": "https://code.claude.com/docs/en/memory#path-specific-rules"
         }
       ]
+    },
+    {
+      "id": "config-dir-global-claude-md",
+      "n": "28",
+      "short": "Config dir",
+      "title": "Set CLAUDE_CONFIG_DIR? Your global CLAUDE.md is gone",
+      "takeaway": "Since v2.1.347, setting CLAUDE_CONFIG_DIR stops ~/.claude instructions loading. Import @~/.claude/CLAUDE.md in the config folder’s CLAUDE.md and link its rules to ~/.claude/rules.",
+      "verified": "2026-12-15",
+      "video": "https://www.youtube.com/shorts/3pYZVgQvcW4",
+      "cover": "covers/28.jpg",
+      "accent": "#76B900",
+      "snippets": [
+        {
+          "file": "28-config-dir/CLAUDE.md",
+          "where": "$CLAUDE_CONFIG_DIR/CLAUDE.md (e.g. ~/.claude-work/CLAUDE.md)",
+          "intro": "One import line brings your global CLAUDE.md back:"
+        },
+        {
+          "file": "28-config-dir/link-rules.sh",
+          "where": "run once in a terminal",
+          "intro": "Link the config folder’s rules to your home rules:"
+        }
+      ],
+      "notes": [
+        "The v2.1.347 changelog lists this as a breaking change: “when it’s set, ~/.claude instructions stop loading.” Up to v2.1.346 they still loaded.",
+        "The memory page still lists ~/.claude/CLAUDE.md as the user-instructions location and doesn’t mention CLAUDE_CONFIG_DIR yet; the changelog is the source for this change.",
+        "CLAUDE_CONFIG_DIR moves settings, session history and plugins to the new folder. Set it in your shell, user settings or managed settings; project and local settings ignore it.",
+        "If the config folder already has a rules folder, move its files into ~/.claude/rules before linking, or `ln -s` creates the link inside it."
+      ],
+      "docs": [
+        {
+          "label": "Changelog: v2.1.347",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "label": "Environment variables: CLAUDE_CONFIG_DIR",
+          "url": "https://code.claude.com/docs/en/env-vars"
+        },
+        {
+          "label": "Memory: import additional files",
+          "url": "https://code.claude.com/docs/en/memory#import-additional-files"
+        }
+      ]
     }
   ]
 }
