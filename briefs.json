@@ -1202,6 +1202,39 @@
           "url": "https://code.claude.com/docs/en/env-vars"
         }
       ]
+    },
+    {
+      "id": "claude-code-bang-command-replies",
+      "n": "30",
+      "short": "! replies",
+      "title": "Claude Code Replies to Every ! Command (It Costs a Prompt)",
+      "takeaway": "A command you run with ! goes into the conversation and Claude replies to it on its own, which costs a normal prompt. Set respondToBashCommands to false, run your commands, then ask once.",
+      "verified": "2026-12-22",
+      "video": "https://www.youtube.com/shorts/t5Ll6-WrHPE",
+      "cover": "covers/30.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "34-bang-replies/settings.json",
+          "where": "any Claude Code settings file (~/.claude/settings.json, .claude/settings.json or .claude/settings.local.json)",
+          "intro": "Turn off the automatic reply:"
+        }
+      ],
+      "notes": [
+        "The output of each ! command still goes into context; Claude just waits until you ask.",
+        "Shell mode runs the command directly, with no approval step from Claude.",
+        "Tested on Claude Code v2.1.353: with the setting off, three commands in a row got no reply, and one question afterwards covered all three."
+      ],
+      "docs": [
+        {
+          "label": "Interactive mode: Shell mode with ! prefix",
+          "url": "https://code.claude.com/docs/en/interactive-mode#shell-mode-with-prefix"
+        },
+        {
+          "label": "Settings reference: respondToBashCommands",
+          "url": "https://code.claude.com/docs/en/settings-reference#respondtobashcommands"
+        }
+      ]
     }
   ]
 }

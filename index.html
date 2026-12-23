@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 29</span>
+        <span class="count" aria-live="polite">1 / 30</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-stop-hook-block-cap" aria-controls="stop-hook-block-cap" aria-selected="true" style="--accent:#2272B4"><span class="n">29</span>Stop hook cap</button>
+      <button type="button" role="tab" id="tab-claude-code-bang-command-replies" aria-controls="claude-code-bang-command-replies" aria-selected="true" style="--accent:#2272B4"><span class="n">30</span>! replies</button>
+      <button type="button" role="tab" id="tab-stop-hook-block-cap" aria-controls="stop-hook-block-cap" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">29</span>Stop hook cap</button>
       <button type="button" role="tab" id="tab-config-dir-global-claude-md" aria-controls="config-dir-global-claude-md" aria-selected="false" tabindex="-1" style="--accent:#76B900"><span class="n">28</span>Config dir</button>
       <button type="button" role="tab" id="tab-rule-yaml-typo" aria-controls="rule-yaml-typo" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">27</span>Rule YAML</button>
       <button type="button" role="tab" id="tab-scoped-rules-compaction" aria-controls="scoped-rules-compaction" aria-selected="false" tabindex="-1" style="--accent:#AF52DE"><span class="n">26</span>Scoped rules</button>
@@ -156,8 +157,16 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="claude-code-bang-command-replies" role="tabpanel" aria-labelledby="tab-claude-code-bang-command-replies" aria-roledescription="slide" style="--accent:#2272B4">
+        <a class="poster" href="https://www.youtube.com/shorts/t5Ll6-WrHPE" aria-label="Watch brief 30 on YouTube"><img src="covers/30.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 30</p><h3>Claude Code Replies to Every ! Command (It Costs a Prompt)</h3></div>
+        <p class="take">A command you run with ! goes into the conversation and Claude replies to it on its own, which costs a normal prompt. Set respondToBashCommands to false, run your commands, then ask once.</p>
+        <div class="body"><p class="lead-in">Turn off the automatic reply:</p><div class="snip"><div class="snip-head"><span class="path">any Claude Code settings file (~/.claude/settings.json, .claude/settings.json or .claude/settings.local.json)</span><button class="copy" type="button" data-target="s-claude-code-bang-command-replies-0">Copy</button></div><pre id="s-claude-code-bang-command-replies-0"><code>{
+  &quot;respondToBashCommands&quot;: false
+}</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>The output of each ! command still goes into context; Claude just waits until you ask.</li><li>Shell mode runs the command directly, with no approval step from Claude.</li><li>Tested on Claude Code v2.1.353: with the setting off, three commands in a row got no reply, and one question afterwards covered all three.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-22: <a href="https://code.claude.com/docs/en/interactive-mode#shell-mode-with-prefix">Interactive mode: Shell mode with ! prefix</a> · <a href="https://code.claude.com/docs/en/settings-reference#respondtobashcommands">Settings reference: respondToBashCommands</a></p></div>
+      </article>
       <article class="slide" id="stop-hook-block-cap" role="tabpanel" aria-labelledby="tab-stop-hook-block-cap" aria-roledescription="slide" style="--accent:#2272B4">
-        <a class="poster" href="https://www.youtube.com/shorts/4KULJnynuQk" aria-label="Watch brief 29 on YouTube"><img src="covers/29.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/4KULJnynuQk" aria-label="Watch brief 29 on YouTube"><img src="covers/29.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 29</p><h3>Your Claude Code Stop hook gets overridden after 8 blocks</h3></div>
         <p class="take">Claude Code overrides a Stop hook after eight blocks in a row with no tool call in between. Read stop_hook_active and exit early when it’s true, or raise the cap with CLAUDE_CODE_STOP_HOOK_BLOCK_CAP.</p>
         <div class="body"><p class="lead-in">The check from the hooks guide. Put your own check where the last line is:</p><div class="snip"><div class="snip-head"><span class="path">your Stop hook script (needs jq)</span><button class="copy" type="button" data-target="s-stop-hook-block-cap-0">Copy</button></div><pre id="s-stop-hook-block-cap-0"><code>#!/bin/bash
