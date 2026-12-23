@@ -1235,6 +1235,39 @@
           "url": "https://code.claude.com/docs/en/settings-reference#respondtobashcommands"
         }
       ]
+    },
+    {
+      "id": "claude-code-team-settings-win",
+      "n": "31",
+      "short": "Team settings win",
+      "title": "Your Claude Code Settings Lose to Your Team's",
+      "takeaway": "Precedence, highest first: managed, command line, project local, shared project, user. A repo's .claude/settings.json beats your user settings for most keys; put your value in .claude/settings.local.json to win back that repo.",
+      "verified": "2026-12-22",
+      "video": "https://www.youtube.com/shorts/UzGiIGfW9wY",
+      "cover": "covers/31.jpg",
+      "accent": "#AF52DE",
+      "snippets": [
+        {
+          "file": "36-settings-local/settings.local.json",
+          "where": ".claude/settings.local.json in the repo (not committed)",
+          "intro": "Your own value for one repo, for example tips off:"
+        }
+      ],
+      "notes": [
+        "List settings such as permissions.allow merge across files instead of overriding.",
+        "/status shows which settings files loaded (Setting sources).",
+        "Since v2.1.353, disableAllHooks and disableSkillShellExecution in user settings beat a repo's .claude/settings.json, but not settings.local.json (tested); the changelog lists \"skipWebFetchPreflight\": false too."
+      ],
+      "docs": [
+        {
+          "label": "Settings: Settings precedence",
+          "url": "https://code.claude.com/docs/en/settings#settings-precedence"
+        },
+        {
+          "label": "Changelog 2.1.353",
+          "url": "https://code.claude.com/docs/en/changelog"
+        }
+      ]
     }
   ]
 }
