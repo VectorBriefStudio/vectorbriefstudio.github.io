@@ -1268,6 +1268,35 @@
           "url": "https://code.claude.com/docs/en/changelog"
         }
       ]
+    },
+    {
+      "id": "claude-code-btw-side-questions",
+      "n": "32",
+      "short": "/btw",
+      "title": "Quick Question in Claude Code? Don't Send It as a Prompt",
+      "takeaway": "Type /btw before a quick question: Claude answers from what's already in the session without adding it to the conversation history, and the main turn keeps running. No tools, one answer; press f to fork it into a background subagent.",
+      "verified": "2026-12-22",
+      "video": "https://www.youtube.com/shorts/IGxubuUEsRY",
+      "cover": "covers/32.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "33-btw/btw.txt",
+          "where": "the Claude Code prompt",
+          "intro": "The side question from the video, and the keys in its answer:"
+        }
+      ],
+      "notes": [
+        "It isn't free: each side question is a model request over your session (cheap while the cache is warm), but it doesn't grow the conversation.",
+        "It has no tools, so it can't read a new file or run a command; f forks it into a background subagent that can (local sessions).",
+        "Tested on Claude Code v2.1.353: the question and answer never reached the session transcript, and the running turn wasn't interrupted."
+      ],
+      "docs": [
+        {
+          "label": "Interactive mode: Side questions with /btw",
+          "url": "https://code.claude.com/docs/en/interactive-mode#side-questions-with-btw"
+        }
+      ]
     }
   ]
 }

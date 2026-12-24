@@ -1,0 +1,6 @@
+/btw what was the name of that config file again?
+
+# in the answer overlay
+f      fork the question and answer into a background subagent (with tools)
+Esc    close the overlay
+/btw   (no question) reopens your last side question
