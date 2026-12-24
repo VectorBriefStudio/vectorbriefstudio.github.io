@@ -1297,6 +1297,39 @@
           "url": "https://code.claude.com/docs/en/interactive-mode#side-questions-with-btw"
         }
       ]
+    },
+    {
+      "id": "claude-code-cleared-drafts",
+      "n": "33",
+      "short": "Cleared drafts",
+      "title": "Cleared Your Claude Code Prompt by Mistake? Press Up",
+      "takeaway": "Ctrl+C on an idle prompt clears it, but Up brings the draft back, pasted text included, until you exit. Ctrl+S parks a draft and brings it back.",
+      "verified": "2026-12-21",
+      "video": "https://www.youtube.com/shorts/uNsUiWkz5eM",
+      "cover": "covers/33.jpg",
+      "accent": "#76B900",
+      "snippets": [
+        {
+          "file": "37-cleared-drafts/keys.txt",
+          "where": "next to your terminal",
+          "intro": "The keys from the video:"
+        }
+      ],
+      "notes": [
+        "Cleared drafts last only until you exit Claude Code.",
+        "The docs say Claude Code keeps the ten most recent cleared drafts; in our test on v2.1.353 eleven came back, so the video gives no number.",
+        "Esc twice on a draft also clears it and saves it to history, so Up recalls it even after a restart."
+      ],
+      "docs": [
+        {
+          "label": "Interactive mode: Bring back a cleared draft",
+          "url": "https://code.claude.com/docs/en/interactive-mode#bring-back-a-cleared-draft"
+        },
+        {
+          "label": "Interactive mode: Keyboard shortcuts",
+          "url": "https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts"
+        }
+      ]
     }
   ]
 }

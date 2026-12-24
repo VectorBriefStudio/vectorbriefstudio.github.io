@@ -120,12 +120,13 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 32</span>
+        <span class="count" aria-live="polite">1 / 33</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-claude-code-btw-side-questions" aria-controls="claude-code-btw-side-questions" aria-selected="true" style="--accent:#2272B4"><span class="n">32</span>/btw</button>
+      <button type="button" role="tab" id="tab-claude-code-cleared-drafts" aria-controls="claude-code-cleared-drafts" aria-selected="true" style="--accent:#76B900"><span class="n">33</span>Cleared drafts</button>
+      <button type="button" role="tab" id="tab-claude-code-btw-side-questions" aria-controls="claude-code-btw-side-questions" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">32</span>/btw</button>
       <button type="button" role="tab" id="tab-claude-code-team-settings-win" aria-controls="claude-code-team-settings-win" aria-selected="false" tabindex="-1" style="--accent:#AF52DE"><span class="n">31</span>Team settings win</button>
       <button type="button" role="tab" id="tab-claude-code-bang-command-replies" aria-controls="claude-code-bang-command-replies" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">30</span>! replies</button>
       <button type="button" role="tab" id="tab-stop-hook-block-cap" aria-controls="stop-hook-block-cap" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">29</span>Stop hook cap</button>
@@ -159,8 +160,16 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="claude-code-cleared-drafts" role="tabpanel" aria-labelledby="tab-claude-code-cleared-drafts" aria-roledescription="slide" style="--accent:#76B900">
+        <a class="poster" href="https://www.youtube.com/shorts/uNsUiWkz5eM" aria-label="Watch brief 33 on YouTube"><img src="covers/33.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 33</p><h3>Cleared Your Claude Code Prompt by Mistake? Press Up</h3></div>
+        <p class="take">Ctrl+C on an idle prompt clears it, but Up brings the draft back, pasted text included, until you exit. Ctrl+S parks a draft and brings it back.</p>
+        <div class="body"><p class="lead-in">The keys from the video:</p><div class="snip"><div class="snip-head"><span class="path">next to your terminal</span><button class="copy" type="button" data-target="s-claude-code-cleared-drafts-0">Copy</button></div><pre id="s-claude-code-cleared-drafts-0"><code>Ctrl+C  with nothing running, clears the prompt
+Up      brings a cleared draft back, pasted text included
+Ctrl+S  parks a draft; press again on an empty prompt to restore it</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>Cleared drafts last only until you exit Claude Code.</li><li>The docs say Claude Code keeps the ten most recent cleared drafts; in our test on v2.1.353 eleven came back, so the video gives no number.</li><li>Esc twice on a draft also clears it and saves it to history, so Up recalls it even after a restart.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-21: <a href="https://code.claude.com/docs/en/interactive-mode#bring-back-a-cleared-draft">Interactive mode: Bring back a cleared draft</a> · <a href="https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts">Interactive mode: Keyboard shortcuts</a></p></div>
+      </article>
       <article class="slide" id="claude-code-btw-side-questions" role="tabpanel" aria-labelledby="tab-claude-code-btw-side-questions" aria-roledescription="slide" style="--accent:#2272B4">
-        <a class="poster" href="https://www.youtube.com/shorts/IGxubuUEsRY" aria-label="Watch brief 32 on YouTube"><img src="covers/32.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/IGxubuUEsRY" aria-label="Watch brief 32 on YouTube"><img src="covers/32.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 32</p><h3>Quick Question in Claude Code? Don't Send It as a Prompt</h3></div>
         <p class="take">Type /btw before a quick question: Claude answers from what's already in the session without adding it to the conversation history, and the main turn keeps running. No tools, one answer; press f to fork it into a background subagent.</p>
         <div class="body"><p class="lead-in">The side question from the video, and the keys in its answer:</p><div class="snip"><div class="snip-head"><span class="path">the Claude Code prompt</span><button class="copy" type="button" data-target="s-claude-code-btw-side-questions-0">Copy</button></div><pre id="s-claude-code-btw-side-questions-0"><code>/btw what was the name of that config file again?

@@ -1,0 +1,3 @@
+Ctrl+C  with nothing running, clears the prompt
+Up      brings a cleared draft back, pasted text included
+Ctrl+S  parks a draft; press again on an empty prompt to restore it
