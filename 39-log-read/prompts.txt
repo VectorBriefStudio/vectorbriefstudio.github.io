@@ -1,0 +1,3 @@
+Use a subagent to read app.log and report only the ERROR lines.
+
+/clear

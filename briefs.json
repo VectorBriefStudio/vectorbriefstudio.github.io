@@ -1330,6 +1330,77 @@
           "url": "https://code.claude.com/docs/en/interactive-mode#keyboard-shortcuts"
         }
       ]
+    },
+    {
+      "id": "claude-code-log-read-every-message",
+      "n": "34",
+      "short": "Log read rides along",
+      "title": "One Log Read Costs You on Every Claude Code Message",
+      "takeaway": "A file or log Claude reads stays in the conversation, and Claude Code sends the whole conversation with every request. Send big reads to a subagent, and /clear when you are done.",
+      "verified": "2026-12-21",
+      "video": "https://www.youtube.com/shorts/s8j8XQcqnoQ",
+      "cover": "covers/34.jpg",
+      "accent": "#2272B4",
+      "snippets": [
+        {
+          "file": "39-log-read/prompts.txt",
+          "where": "in Claude Code",
+          "intro": "The two prompts from the video:"
+        }
+      ],
+      "notes": [
+        "Our test on v2.1.353 (Haiku 5.5): a 600-line log read in the main conversation added about 29,000 tokens to each later request; read by a subagent, about 2,600.",
+        "Most of the repeated tokens are cache reads: cheaper, not free (costs page, Why usage climbs in a long session).",
+        "/clear starts a new conversation; the old one stays in /resume."
+      ],
+      "docs": [
+        {
+          "label": "Costs: Why usage climbs in a long session",
+          "url": "https://code.claude.com/docs/en/costs#why-usage-climbs-in-a-long-session"
+        },
+        {
+          "label": "Costs: Reduce token usage",
+          "url": "https://code.claude.com/docs/en/costs#reduce-token-usage"
+        }
+      ]
+    },
+    {
+      "id": "antigravity-cli-subfolder-rules",
+      "n": "35",
+      "short": "agy subfolder rules",
+      "title": "Antigravity CLI Ignores Your Subfolder AGENTS.md",
+      "takeaway": "Antigravity CLI loads AGENTS.md and GEMINI.md from the folder you start in, each parent up to the repo root and ~/.gemini, all combined. It never loads them from subfolders below that, even while the agent edits files there. Start with --add-dir and the folder, or start inside it.",
+      "verified": "2026-12-22",
+      "video": "https://www.youtube.com/shorts/Z84jCziCbkE",
+      "cover": "covers/35.jpg",
+      "accent": "#5856D6",
+      "snippets": [
+        {
+          "file": "41-agy-subfolder-rules/commands.sh",
+          "where": "your shell, at the repo root",
+          "intro": "Two ways to load a subfolder's AGENTS.md:"
+        }
+      ],
+      "notes": [
+        "Each rule file is cut at 24,000 bytes (tested: a codeword ending at byte 23,995 arrived, one at 24,015 didn't).",
+        "Global rules: ~/.gemini/AGENTS.md or ~/.gemini/GEMINI.md.",
+        "agy has no /memory command; typed, it goes to the model as a prompt. /context shows a Rules row with the tokens your rules take.",
+        "Tested on Antigravity CLI 1.6.2."
+      ],
+      "docs": [
+        {
+          "label": "Antigravity: Rules, Directory-scoped rules",
+          "url": "https://antigravity.google/docs/rules"
+        },
+        {
+          "label": "Antigravity: Customization discovery, Workspace folders and parent directories",
+          "url": "https://antigravity.google/docs/customization-discovery"
+        },
+        {
+          "label": "Antigravity CLI: /context",
+          "url": "https://antigravity.google/docs/cli/commands/context"
+        }
+      ]
     }
   ]
 }

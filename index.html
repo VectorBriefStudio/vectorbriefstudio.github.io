@@ -120,12 +120,14 @@ footer p{margin:0 0 8px}
       <h2>The kit</h2>
       <div class="ctrl">
         <button type="button" class="prev" aria-label="Previous brief" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <span class="count" aria-live="polite">1 / 33</span>
+        <span class="count" aria-live="polite">1 / 35</span>
         <button type="button" class="next" aria-label="Next brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
     <div class="tabs" role="tablist" aria-label="Briefs">
-      <button type="button" role="tab" id="tab-claude-code-cleared-drafts" aria-controls="claude-code-cleared-drafts" aria-selected="true" style="--accent:#76B900"><span class="n">33</span>Cleared drafts</button>
+      <button type="button" role="tab" id="tab-antigravity-cli-subfolder-rules" aria-controls="antigravity-cli-subfolder-rules" aria-selected="true" style="--accent:#5856D6"><span class="n">35</span>agy subfolder rules</button>
+      <button type="button" role="tab" id="tab-claude-code-log-read-every-message" aria-controls="claude-code-log-read-every-message" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">34</span>Log read rides along</button>
+      <button type="button" role="tab" id="tab-claude-code-cleared-drafts" aria-controls="claude-code-cleared-drafts" aria-selected="false" tabindex="-1" style="--accent:#76B900"><span class="n">33</span>Cleared drafts</button>
       <button type="button" role="tab" id="tab-claude-code-btw-side-questions" aria-controls="claude-code-btw-side-questions" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">32</span>/btw</button>
       <button type="button" role="tab" id="tab-claude-code-team-settings-win" aria-controls="claude-code-team-settings-win" aria-selected="false" tabindex="-1" style="--accent:#AF52DE"><span class="n">31</span>Team settings win</button>
       <button type="button" role="tab" id="tab-claude-code-bang-command-replies" aria-controls="claude-code-bang-command-replies" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">30</span>! replies</button>
@@ -160,8 +162,29 @@ footer p{margin:0 0 8px}
       <button type="button" role="tab" id="tab-xml-tags" aria-controls="xml-tags" aria-selected="false" tabindex="-1" style="--accent:#2272B4"><span class="n">01</span>XML tags</button>
     </div>
     <div class="track" tabindex="0" aria-label="Briefs: swipe, or use the arrow keys">
+      <article class="slide" id="antigravity-cli-subfolder-rules" role="tabpanel" aria-labelledby="tab-antigravity-cli-subfolder-rules" aria-roledescription="slide" style="--accent:#5856D6">
+        <a class="poster" href="https://www.youtube.com/shorts/Z84jCziCbkE" aria-label="Watch brief 35 on YouTube"><img src="covers/35.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 35</p><h3>Antigravity CLI Ignores Your Subfolder AGENTS.md</h3></div>
+        <p class="take">Antigravity CLI loads AGENTS.md and GEMINI.md from the folder you start in, each parent up to the repo root and ~/.gemini, all combined. It never loads them from subfolders below that, even while the agent edits files there. Start with --add-dir and the folder, or start inside it.</p>
+        <div class="body"><p class="lead-in">Two ways to load a subfolder's AGENTS.md:</p><div class="snip"><div class="snip-head"><span class="path">your shell, at the repo root</span><button class="copy" type="button" data-target="s-antigravity-cli-subfolder-rules-0">Copy</button></div><pre id="s-antigravity-cli-subfolder-rules-0"><code># Antigravity CLI (agy) never loads the AGENTS.md / GEMINI.md in a subfolder below where you start it.
+# Tested on agy 1.6.2, 22 Dec 2026.
+
+# From the repo root: add src/ to the workspace, so src/AGENTS.md loads too
+agy --add-dir src
+
+# Or start inside the folder: src/ and every parent up to the repo root load
+cd src &amp;&amp; agy</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>Each rule file is cut at 24,000 bytes (tested: a codeword ending at byte 23,995 arrived, one at 24,015 didn't).</li><li>Global rules: ~/.gemini/AGENTS.md or ~/.gemini/GEMINI.md.</li><li>agy has no /memory command; typed, it goes to the model as a prompt. /context shows a Rules row with the tokens your rules take.</li><li>Tested on Antigravity CLI 1.6.2.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-22: <a href="https://antigravity.google/docs/rules">Antigravity: Rules, Directory-scoped rules</a> · <a href="https://antigravity.google/docs/customization-discovery">Antigravity: Customization discovery, Workspace folders and parent directories</a> · <a href="https://antigravity.google/docs/cli/commands/context">Antigravity CLI: /context</a></p></div>
+      </article>
+      <article class="slide" id="claude-code-log-read-every-message" role="tabpanel" aria-labelledby="tab-claude-code-log-read-every-message" aria-roledescription="slide" style="--accent:#2272B4">
+        <a class="poster" href="https://www.youtube.com/shorts/s8j8XQcqnoQ" aria-label="Watch brief 34 on YouTube"><img src="covers/34.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <div class="meta"><p class="kicker">Brief 34</p><h3>One Log Read Costs You on Every Claude Code Message</h3></div>
+        <p class="take">A file or log Claude reads stays in the conversation, and Claude Code sends the whole conversation with every request. Send big reads to a subagent, and /clear when you are done.</p>
+        <div class="body"><p class="lead-in">The two prompts from the video:</p><div class="snip"><div class="snip-head"><span class="path">in Claude Code</span><button class="copy" type="button" data-target="s-claude-code-log-read-every-message-0">Copy</button></div><pre id="s-claude-code-log-read-every-message-0"><code>Use a subagent to read app.log and report only the ERROR lines.
+
+/clear</code></pre></div><details class="fine"><summary>Fine print</summary><ul><li>Our test on v2.1.353 (Haiku 5.5): a 600-line log read in the main conversation added about 29,000 tokens to each later request; read by a subagent, about 2,600.</li><li>Most of the repeated tokens are cache reads: cheaper, not free (costs page, Why usage climbs in a long session).</li><li>/clear starts a new conversation; the old one stays in /resume.</li></ul></details><p class="docs">Checked against the official docs on 2026-12-21: <a href="https://code.claude.com/docs/en/costs#why-usage-climbs-in-a-long-session">Costs: Why usage climbs in a long session</a> · <a href="https://code.claude.com/docs/en/costs#reduce-token-usage">Costs: Reduce token usage</a></p></div>
+      </article>
       <article class="slide" id="claude-code-cleared-drafts" role="tabpanel" aria-labelledby="tab-claude-code-cleared-drafts" aria-roledescription="slide" style="--accent:#76B900">
-        <a class="poster" href="https://www.youtube.com/shorts/uNsUiWkz5eM" aria-label="Watch brief 33 on YouTube"><img src="covers/33.jpg" width="360" height="640" alt="" loading="eager"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
+        <a class="poster" href="https://www.youtube.com/shorts/uNsUiWkz5eM" aria-label="Watch brief 33 on YouTube"><img src="covers/33.jpg" width="360" height="640" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2l7 4-7 4z" fill="currentColor"/></svg>Watch</span></a>
         <div class="meta"><p class="kicker">Brief 33</p><h3>Cleared Your Claude Code Prompt by Mistake? Press Up</h3></div>
         <p class="take">Ctrl+C on an idle prompt clears it, but Up brings the draft back, pasted text included, until you exit. Ctrl+S parks a draft and brings it back.</p>
         <div class="body"><p class="lead-in">The keys from the video:</p><div class="snip"><div class="snip-head"><span class="path">next to your terminal</span><button class="copy" type="button" data-target="s-claude-code-cleared-drafts-0">Copy</button></div><pre id="s-claude-code-cleared-drafts-0"><code>Ctrl+C  with nothing running, clears the prompt
